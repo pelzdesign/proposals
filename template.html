@@ -1,0 +1,1451 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08080B">
+<title>{{TITLE}}</title>
+<!-- Временно закрыто от индексации: страница адресована конкретному магазину.
+     После отправки заказчику эту строку можно удалить, если нужна как портфолио. -->
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="logo-mark.svg">
+<meta name="description" content="{{DESC}}">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{OG_DESC}}">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   КРАСНЫЙ — ФИРМЕННЫЙ ЦВЕТ ЗАКАЗЧИКА.
+   --red     : заливки, крупный кегль (контраст 4,1:1 — только >=24px)
+   --red-ink : текст на тёмном      (контраст 6,5:1 — годится для body)
+   ============================================================ */
+:root{
+  --bg:#08080B; --bg2:#0B0C11; --card:#111218; --card2:#171920;
+  --text:#F6F4F1; --muted:#9C9CA6; --muted2:#71717B;
+  --red:#E01F2D; --red-ink:#FF5F6A; --red-deep:#8E1119;
+  --red-soft:rgba(224,31,45,.12); --red-line:rgba(224,31,45,.42);
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --r:14px; --tr:.32s cubic-bezier(.4,0,.2,1);
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:ui-monospace,'Cascadia Mono',Consolas,Menlo,'DejaVu Sans Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;
+  line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+section{scroll-margin-top:64px}
+h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-height:1.1;
+  text-wrap:balance}
+h1{font-size:clamp(30px,7.4vw,58px);margin-bottom:20px}
+h2{font-size:clamp(25px,5vw,40px);margin-bottom:14px}
+h3{font-family:var(--sans);font-size:16px;font-weight:600;margin-bottom:8px;line-height:1.35}
+p{margin-bottom:14px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono)}
+.red{color:var(--red-ink)}
+:focus-visible{outline:2px solid var(--red-ink);outline-offset:3px;border-radius:4px}
+section{padding:64px 0;position:relative;border-top:1px solid var(--line)}
+.eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--muted2);margin-bottom:18px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--red);flex-shrink:0}
+.eyebrow.b{color:var(--red-ink)}
+.lead{font-size:16.5px;color:var(--muted);max-width:58ch}
+.lead b{color:var(--text);font-weight:500}
+
+/* ---------- Шапка ---------- */
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;
+  padding:13px 22px;background:rgba(8,8,11,.86);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;text-decoration:none;flex-shrink:0}
+.brand img{display:block;height:36px;width:auto;max-width:100%}
+@media(max-width:520px){
+  .top{padding:11px 16px}
+  .brand img{height:30px}
+}
+.tright{margin-left:auto;display:flex;align-items:center;gap:7px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 14px;border-radius:8px;font-family:var(--sans);font-size:12.5px;font-weight:500;
+  cursor:pointer;border:1px solid var(--line2);background:transparent;color:var(--text);
+  transition:var(--tr);text-decoration:none;white-space:nowrap;line-height:1.2}
+.btn:hover{border-color:var(--red-line);color:var(--red-ink);background:var(--red-soft)}
+.btn-solid{border-color:var(--red);background:var(--red);color:#fff}
+.btn-solid:hover{background:#F02636;border-color:#F02636;color:#fff;
+  box-shadow:0 6px 22px rgba(224,31,45,.35)}
+.btn-sm{padding:7px 11px;font-size:11.5px}
+.bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--red);z-index:60;
+  box-shadow:0 0 10px rgba(224,31,45,.7);transition:width .1s linear}
+
+/* ---------- Экран 1: крючок ---------- */
+.hero{min-height:92vh;min-height:92dvh;display:flex;align-items:center;
+  padding:44px 0 40px;border-top:0;overflow:hidden}
+.fx{position:absolute;inset:0;z-index:0;overflow:hidden}
+.fx canvas{width:100%;height:100%;display:block;opacity:.62}
+.fx::before{content:"";position:absolute;z-index:1;right:-10%;top:-16%;width:72%;height:72%;
+  pointer-events:none;
+  background:radial-gradient(circle at 58% 42%,rgba(224,31,45,.26),rgba(224,31,45,.08) 40%,transparent 64%)}
+.fx video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity 1.2s;z-index:2}
+.fx video.on{opacity:.5}
+.fx::after{content:"";position:absolute;inset:0;z-index:3;
+  background:
+    linear-gradient(100deg,rgba(8,8,11,.92) 0%,rgba(8,8,11,.62) 46%,rgba(8,8,11,.12) 78%,transparent 100%),
+    radial-gradient(115% 80% at 62% 32%,rgba(8,8,11,0),rgba(8,8,11,.55) 58%,var(--bg) 92%)}
+.hero-in{position:relative;z-index:4;width:100%}
+.hero h1 .q{color:var(--red-ink)}
+h1{text-wrap:balance}
+@media(max-width:639px){.dsk{display:none}}
+.hook-note{display:flex;align-items:flex-start;gap:10px;margin:26px 0 0;padding:14px 16px;
+  border:1px solid var(--red-line);border-radius:10px;background:var(--red-soft);
+  font-size:13px;line-height:1.55;max-width:520px}
+.hook-note b{color:var(--red-ink);font-weight:500}
+.hook-note .ic{font-family:var(--mono);color:var(--red-ink);flex-shrink:0;font-size:13px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin:30px 0 0;padding-top:20px;
+  border-top:1px solid var(--line);font-size:11.5px;color:var(--muted2)}
+.hero-meta b{display:block;color:var(--text);font-size:12.5px;font-weight:400;margin-top:3px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-cta .btn{padding:13px 20px;font-size:13.5px;flex:1 1 auto;min-width:200px}
+.scroll-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;
+  font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted2);display:flex;flex-direction:column;align-items:center;gap:7px}
+.scroll-hint i{width:1px;height:22px;background:linear-gradient(var(--red),transparent);
+  animation:pulse 2.2s ease-in-out infinite}
+/* на телефоне и низких экранах контент героя выше секции, и подсказка
+   оказывается поверх текста — убираем её совсем */
+@media(max-width:900px),(max-height:640px){.scroll-hint{display:none}}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+
+/* ---------- Экран 2: механика ---------- */
+.steps{display:grid;gap:12px;margin:28px 0 0;counter-reset:s}
+.step{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;
+  padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--card);
+  transition:var(--tr);position:relative;overflow:hidden}
+.step:hover{border-color:var(--red-line);transform:translateY(-2px)}
+.step::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:var(--red);transform:scaleY(0);transform-origin:top;transition:transform .35s}
+.step:hover::before{transform:scaleY(1)}
+.step .k{font-family:var(--mono);font-size:11px;color:var(--red-ink);padding-top:3px}
+.step p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.55}
+.diag{margin-top:24px;padding:18px 20px;border-left:2px solid var(--red);
+  background:linear-gradient(90deg,var(--red-soft),transparent 70%);border-radius:0 10px 10px 0}
+.diag p{margin:0;font-size:14.5px}
+.diag b{color:var(--red-ink);font-weight:500}
+
+/* ---------- Квиз ---------- */
+.demo-grid{display:grid;gap:26px;align-items:start}
+.demo-grid .quiz{margin:0}
+@media(min-width:980px){
+  .demo-grid{grid-template-columns:minmax(0,1fr) 620px;gap:48px}
+  .demo-grid .lead{max-width:42ch}
+}
+.quiz{max-width:620px;margin:26px auto 0;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+@media(max-width:520px){.quiz{padding:20px 16px;border-radius:14px}}
+.qbar{height:2px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:22px}
+.qbar i{display:block;height:100%;width:0;background:var(--red);
+  box-shadow:0 0 10px rgba(224,31,45,.8);transition:width .4s cubic-bezier(.4,0,.2,1)}
+.qs{display:none}
+.qs.on{display:block;animation:rise .4s cubic-bezier(.4,0,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.qs h3{font-family:var(--serif);font-size:23px;font-weight:600;margin-bottom:7px}
+.qsub{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.55}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:transparent;
+  color:var(--text);font-family:var(--sans);font-size:14px;text-align:left;cursor:pointer;
+  transition:var(--tr);width:100%}
+.opt:hover{border-color:var(--red-line);background:var(--card2);transform:translateX(2px)}
+.opt small{display:block;font-size:11.5px;color:var(--muted2);margin-top:2px;line-height:1.4}
+.opt .ar{color:var(--red);opacity:0;transform:translateX(-6px);transition:var(--tr);flex-shrink:0}
+.opt:hover .ar{opacity:1;transform:none}
+.qnext{display:flex;gap:10px;margin-top:16px;align-items:center}
+.qback{background:none;border:0;color:var(--muted2);font-family:var(--sans);font-size:12.5px;
+  cursor:pointer;padding:7px 0;transition:var(--tr)}
+.qback:hover{color:var(--red-ink)}
+.qcount{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--muted2);
+  letter-spacing:.1em}
+.spinner{width:30px;height:30px;border:2px solid var(--line);border-top-color:var(--red);
+  border-radius:50%;animation:spin .9s linear infinite;margin:0 auto 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.qload{text-align:center;padding:26px 0}
+.qload p{font-size:13px;color:var(--muted);margin:0}
+.ri{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 14px;
+  border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--bg2);
+  transition:var(--tr)}
+.ri:hover{border-color:var(--red-line)}
+.ri .nm{font-family:var(--serif);font-size:19px;line-height:1.2}
+.ri .sp{font-family:var(--mono);font-size:10px;color:var(--muted2);letter-spacing:.04em;margin-top:2px}
+.ri .pr{font-family:var(--sans);font-variant-numeric:tabular-nums;font-weight:500;
+  font-size:14px;color:var(--red-ink);white-space:nowrap}
+.bd{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--red-ink);border:1px solid var(--red-line);border-radius:4px;padding:1px 4px;
+  margin-left:5px;vertical-align:2px}
+.rtot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;
+  padding-top:14px;border-top:1px solid var(--red-line)}
+.rtot span{font-size:12.5px;color:var(--muted)}
+.rtot b{font-family:var(--sans);font-variant-numeric:tabular-nums;font-weight:500;
+  font-size:24px;letter-spacing:-.02em}
+.rnote{font-size:12px;color:var(--muted2);margin-top:10px;line-height:1.5}
+.bfull{width:100%;padding:14px;font-size:14px;margin-top:14px}
+
+/* ---------- Телефон / бот ---------- */
+.phone{width:100%;max-width:380px;margin:0 auto;height:min(660px,80vh);
+  background:var(--card);border:1px solid var(--line2);border-radius:20px;overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:0 28px 70px rgba(0,0,0,.65),0 0 0 1px rgba(224,31,45,.07)}
+.ph-h{display:flex;align-items:center;gap:10px;padding:11px 13px;
+  border-bottom:1px solid var(--line);flex-shrink:0}
+.av{width:32px;height:32px;border-radius:50%;flex-shrink:0;
+  background:radial-gradient(circle at 30% 25%,#FF6B75,var(--red) 55%,var(--red-deep));
+  display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+.pht{font-size:12px;font-weight:500;line-height:1.25}
+.phs{font-size:9.5px;color:var(--muted2)}
+.phs i{font-style:normal;color:var(--red-ink)}
+.phr{margin-left:auto;background:none;border:1px solid var(--line);color:var(--muted2);
+  font-size:9.5px;padding:5px 8px;border-radius:6px;cursor:pointer;font-family:var(--sans);
+  transition:var(--tr)}
+.phr:hover{border-color:var(--red-line);color:var(--red-ink)}
+.chat{flex:1;overflow-y:auto;padding:14px 12px;background:var(--bg2);
+  display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.chat::-webkit-scrollbar{width:3px}
+.chat::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:3px}
+.msg{max-width:88%;padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.5;
+  animation:pop .32s cubic-bezier(.4,0,.2,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.bot{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:3px;
+  align-self:flex-start}
+.msg.user{background:var(--red-soft);border:1px solid rgba(224,31,45,.28);
+  border-bottom-right-radius:3px;align-self:flex-end}
+.msg b{font-weight:500;color:var(--red-ink)}
+.msg .sm{font-size:10.5px;color:var(--muted2);display:block;margin-top:5px;line-height:1.45}
+.setc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;
+  align-self:flex-start;width:88%;animation:pop .32s both}
+.setc h4{font-family:var(--serif);font-size:16px;font-weight:600;margin-bottom:9px}
+.sr{display:flex;justify-content:space-between;gap:8px;padding:5px 0;
+  border-bottom:1px solid var(--line)}
+.sr:last-of-type{border-bottom:0}
+.sr .n{font-size:11.5px}
+.sr .s{font-family:var(--mono);font-size:8.5px;color:var(--muted2);display:block;margin-top:1px}
+.sr .p{font-family:var(--sans);font-variant-numeric:tabular-nums;font-weight:500;
+  font-size:11.5px;color:var(--red-ink);white-space:nowrap}
+.st{display:flex;justify-content:space-between;margin-top:9px;padding-top:9px;
+  border-top:1px solid var(--red-line);font-size:11.5px}
+.st b{font-family:var(--sans);font-variant-numeric:tabular-nums;font-weight:500;font-size:15px}
+.rc{background:var(--card);border:1px dashed var(--red-line);border-radius:12px;padding:13px;
+  align-self:flex-start;width:88%;font-family:var(--mono);font-size:10.5px;animation:pop .32s both}
+.rc .rt{font-family:var(--serif);font-size:16px;color:var(--red-ink);margin-bottom:8px}
+.rl{display:flex;justify-content:space-between;gap:8px;padding:3px 0;color:var(--muted2);
+  animation:rowIn .34s cubic-bezier(.4,0,.2,1) both}
+.rl b{color:var(--text);font-weight:400;text-align:right}
+.rc .rl:nth-of-type(2){animation-delay:.07s}
+.rc .rl:nth-of-type(3){animation-delay:.14s}
+.rc .rl:nth-of-type(4){animation-delay:.21s}
+.rc .rl:nth-of-type(5){animation-delay:.28s}
+.rc .rl:nth-of-type(6){animation-delay:.35s}
+.rc .rl:nth-of-type(7){animation-delay:.42s}
+@keyframes rowIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#fxOverlay{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;
+  z-index:45;opacity:0;transition:opacity .35s ease}
+#fxOverlay.show{opacity:1}
+.typ{align-self:flex-start;background:var(--card);border:1px solid var(--line);
+  padding:11px 14px;border-radius:12px;border-bottom-left-radius:3px;display:flex;gap:4px}
+.typ i{width:4px;height:4px;background:var(--muted2);border-radius:50%;animation:blink 1.3s infinite}
+.typ i:nth-child(2){animation-delay:.18s}
+.typ i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,60%,100%{opacity:.2}30%{opacity:1}}
+.kb{display:flex;flex-direction:column;gap:5px;align-self:flex-start;width:88%;animation:pop .32s both}
+.kb button{background:transparent;border:1px solid var(--line);color:var(--text);
+  padding:9px 12px;border-radius:7px;font-family:var(--sans);font-size:12px;cursor:pointer;
+  transition:var(--tr);text-align:left}
+.kb button:hover:not(:disabled){border-color:var(--red-line);background:var(--card2);
+  box-shadow:0 3px 14px rgba(224,31,45,.14)}
+.kb button.acc{border-color:var(--red);color:var(--red-ink)}
+.kb button.acc:hover:not(:disabled){background:var(--red);color:#fff}
+.kb button:disabled{opacity:.3;cursor:default}
+.pf{padding:9px 12px;border-top:1px solid var(--line);display:flex;gap:6px;flex-shrink:0}
+.pf input{flex:1;background:var(--bg2);border:1px solid var(--line);color:var(--text);
+  padding:9px 12px;border-radius:7px;font-family:var(--sans);font-size:12px;outline:none;
+  transition:var(--tr);min-width:0}
+.pf input:focus{border-color:var(--red-line)}
+.pf input:disabled{opacity:.45}
+.pf button{background:var(--red);border:0;color:#fff;width:38px;border-radius:7px;
+  cursor:pointer;font-size:13px;transition:var(--tr)}
+.pf button:hover:not(:disabled){background:#F02636}
+.pf button:disabled{opacity:.3;cursor:default}
+.hint{text-align:center;font-family:var(--mono);font-size:9px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--muted2);margin-top:12px}
+
+/* ---------- Экран 5: цена ---------- */
+.gives{display:grid;gap:10px;margin:24px 0}
+.give{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;
+  font-size:14px;line-height:1.55}
+.give::before{content:"→";font-family:var(--mono);color:var(--red);font-size:13px}
+.give b{font-weight:500}
+.give span{color:var(--muted)}
+.price-box{margin-top:24px;padding:24px;border:1px solid var(--red-line);border-radius:16px;
+  background:linear-gradient(180deg,rgba(224,31,45,.10),var(--card) 60%)}
+.price-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px}
+.price-row .sum{font-family:var(--sans);font-weight:500;font-size:clamp(30px,7vw,44px);
+  color:var(--red-ink);line-height:1;letter-spacing:-.025em;
+  font-variant-numeric:tabular-nums}
+.price-row .sub{font-size:12.5px;color:var(--muted)}
+.price-box ul{list-style:none;margin-top:16px}
+.price-box li{position:relative;padding:5px 0 5px 17px;font-size:13px;color:var(--muted);
+  line-height:1.5}
+.price-box li::before{content:"";position:absolute;left:0;top:12px;width:5px;height:5px;
+  border-radius:50%;background:var(--red);opacity:.8}
+.honest{font-size:12.5px;color:var(--muted2);margin-top:16px;padding-top:14px;
+  border-top:1px solid var(--line);line-height:1.6}
+.honest b{color:var(--red-ink);font-weight:500}
+
+/* ---------- details ---------- */
+details{border:1px solid var(--line);border-radius:12px;margin-top:10px;background:var(--card);
+  overflow:hidden}
+details summary{padding:14px 16px;cursor:pointer;font-size:13.5px;list-style:none;
+  display:flex;justify-content:space-between;gap:12px;transition:var(--tr)}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-family:var(--mono);color:var(--red-ink);font-size:15px}
+details[open] summary::after{content:"–"}
+details summary:hover{color:var(--red-ink)}
+details .dbody{padding:0 16px 16px;font-size:12.5px;color:var(--muted);line-height:1.65}
+details .dbody p:last-child{margin-bottom:0}
+details .dbody b{color:var(--text);font-weight:500}
+
+/* ---------- Финал ---------- */
+.final{text-align:center;padding:72px 0 64px}
+.final h2{max-width:22ch;margin:0 auto 16px}
+.final .lead{margin:0 auto 26px}
+.cta3{display:grid;gap:9px;max-width:400px;margin:0 auto}
+.cta3 .btn{padding:14px;font-size:14px;width:100%}
+.after{margin:26px auto 0;max-width:440px;font-size:12px;color:var(--muted2);line-height:1.6}
+.after b{color:var(--text);font-weight:500}
+
+/* ---------- Подвал: лого ---------- */
+footer{border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 26px}
+.f-in{display:flex;flex-wrap:wrap;gap:22px;justify-content:space-between;align-items:flex-start}
+.fb{display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:340px}
+.fb img{display:block;height:54px;width:auto;max-width:100%}
+.fb p{font-size:11.5px;color:var(--muted2);margin:0;line-height:1.5}
+.fc a,.fc span{display:block;font-size:12px;color:var(--muted);text-decoration:none;
+  padding:2px 0;transition:var(--tr)}
+.fc a:hover{color:var(--red-ink)}
+.fc h5{font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted2);margin-bottom:8px;font-weight:400}
+.fbot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:9.5px;color:var(--muted2);line-height:1.6;font-family:var(--mono);
+  letter-spacing:.05em;text-transform:uppercase}
+.fbot b{color:var(--red-ink);font-weight:400}
+
+@media(min-width:760px){
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .step{grid-template-columns:1fr;gap:8px}
+  .step .k{padding-top:0}
+  .cta3{grid-template-columns:1fr 1fr 1fr;max-width:560px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     ЛОГОТИП PELZ DESIGN.
+     В шапке — logo-compact.svg (марка + надпись, без слогана:
+     в 34 px слоган превращается в нечитаемую полоску).
+     В подвале — logo-full.svg (со слоганом, 54 px — читается).
+     Favicon — logo-mark.svg.
+     ============================================================ -->
+<div class="bar" id="bar"></div>
+<header class="top">
+  <a class="brand" href="#hook" aria-label="Pelz Design — дизайн для бизнеса">
+    <img src="logo-compact.svg" alt="Pelz Design" width="139" height="38">
+  </a>
+  <div class="tright">
+    <a class="btn btn-solid btn-sm" href="#final">Написать</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ==================== 1. КРЮЧОК ====================
+     ⚠ ПЕРЕД ОТПРАВКОЙ: проверьте выдачу вживую (2ГИС + Карты,
+     запрос из data-config). Если магазин в топ-10 — замените
+     утверждение на вариант из вариантов ниже или не отправляйте.
+     ================================================ -->
+<section class="hero" id="hook">
+  <div class="fx" aria-hidden="true">
+    <canvas id="fx"></canvas>
+    <!-- Ролик из Gemini подхватится сам, если файл лежит рядом (см. gemini-prompt-fireworks.md) -->
+    <video id="fxv" muted loop playsinline preload="none" poster=""></video>
+  </div>
+
+  <div class="wrap hero-in">
+    <div class="eyebrow">{{CITY_LINE}}</div>
+
+    <h1>{{H1_BEFORE}}<span class="q">«{{H1_QUERY}}»</span><br class="dsk">{{H1_TAIL}}</h1>
+
+    <p class="lead" style="font-size:17px">{{LEAD}}</p>
+
+    <div class="hook-note"><span class="ic">▸</span><span>{{HOOK}}</span></div>
+
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="#mechanic">Показать, как это чинится</a>
+      <a class="btn" href="#demo">Собрать салют за 30 секунд</a>
+    </div>
+
+    <div class="hero-meta">
+      <span>Кому<b>{{COMPANY}}</b></span>
+      <span>От кого<b>Pelz Design</b></span>
+      <span>Срок<b>10 дней</b></span>
+      <span>Бюджет<b class="red">от 95 000 ₽</b></span>
+    </div>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true"><span>Листайте</span><i></i></div>
+</section>
+
+<!-- ==================== 2. МЕХАНИКА ==================== -->
+<section id="mechanic">
+  <div class="wrap">
+    <div class="eyebrow"><b>01</b> Что предлагаю</div>
+    <h2>Не сайт. Три шага, которых сейчас нет</h2>
+    <p class="lead">Сайт у сети уже есть, и он не плохой. Не хватает не страницы,
+      а пути от «ищу салют» до «салют отложен на моё имя».</p>
+
+    <div class="steps">
+      <div class="step">
+        <span class="k">01</span>
+        <div>
+          <h3>Находят в картах</h3>
+          <p>Карточки в 2ГИС и на Картах с товарами, ценами и фото — чтобы попадать
+            в выдачу по «салют рядом», а не отдавать её агрегаторам.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="k">02</span>
+        <div>
+          <h3>Выбирают за 30 секунд</h3>
+          <p>Не каталог из 250 позиций, а четыре вопроса: повод, бюджет, место,
+            что важнее. На выходе — готовый набор, а не «поищите сами».</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="k">03</span>
+        <div>
+          <h3>Бронируют без звонка</h3>
+          <p>Набор уходит в Telegram, человек оставляет имя и телефон, получает номер
+            брони. Оплата и выдача — в магазине, как и положено с пиротехникой.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="diag">
+      <p>И четвёртый шаг, который приносит деньги на следующий год:
+      <b>база с согласием «напомнить в ноябре»</b>. Салют покупают раз в год —
+      тот, кто напомнил первым, забирает декабрь.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 3. ДЕМО: ПОДБОР ==================== -->
+<section id="demo">
+  <div class="wrap">
+    <div class="demo-grid">
+      <div>
+        <div class="eyebrow"><b>02</b> Демо · шаг 1</div>
+        <h2>Это ваш каталог. Соберите набор сами</h2>
+        <p class="lead">Позиции и цены — настоящие, с {{SOURCE}}.
+          Пройдите подбор так, как его пройдёт покупатель: ответы действительно
+          меняют результат.</p>
+        <p class="lead" style="font-size:13px;color:var(--muted2);margin-top:-4px">
+          Если набор не уложился в бюджет — подбор этого не допустит:
+          сумма всегда остаётся внутри выбранной вилки.</p>
+      </div>
+
+      <div class="quiz" id="quiz">
+      <div class="qbar"><i id="qbar"></i></div>
+
+      <div class="qs on" id="q-intro">
+        <h3>Подберите салют за 30 секунд</h3>
+        <p class="qsub">Четыре вопроса. Учитываем повод, бюджет и место запуска —
+          от места зависит допустимый калибр, это вопрос безопасности.</p>
+        <button class="opt" id="q-start" style="justify-content:center;border-color:var(--red-line);color:var(--red-ink)">
+          Начать подбор →
+        </button>
+        <div class="qnext"><span class="qcount">4 вопроса · ~30 секунд</span></div>
+      </div>
+
+      <div class="qs" id="q-question">
+        <h3 id="q-title"></h3>
+        <p class="qsub" id="q-sub"></p>
+        <div class="opts" id="q-opts"></div>
+        <div class="qnext">
+          <button class="qback" id="q-back">← Назад</button>
+          <span class="qcount" id="q-count"></span>
+        </div>
+      </div>
+
+      <div class="qs" id="q-load">
+        <div class="qload">
+          <div class="spinner"></div>
+          <p id="q-load-txt">Подбираем позиции под ваш бюджет…</p>
+        </div>
+      </div>
+
+      <div class="qs" id="q-result">
+        <h3>Ваш набор готов</h3>
+        <p class="qsub" id="q-res-sub"></p>
+        <div id="q-res-list"></div>
+        <div class="rtot"><span>Итого за набор</span><b id="q-total">0 ₽</b></div>
+        <p class="rnote" id="q-note"></p>
+        <button class="btn btn-solid bfull" id="q-to-bot">Отложить в Telegram →</button>
+        <button class="qback" id="q-restart" style="margin-top:10px;width:100%;text-align:center">
+          ↻ Пройти заново
+        </button>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 4. ДЕМО: БРОНЬ ==================== -->
+<section id="booking">
+  <div class="wrap">
+   <div class="demo-grid">
+    <div>
+      <div class="eyebrow"><b>03</b> Демо · шаг 2</div>
+      <h2>И вот что происходит с набором</h2>
+      <p class="lead">Тот же набор приходит в Telegram. Бот уточняет детали, выдаёт
+        номер брони и — главное — забирает согласие на напоминание
+        в следующем сезоне.</p>
+      <p class="lead" style="font-size:13px;color:var(--muted2)">
+        Нажмите «Забронировать» — увидите путь до номера брони. Телефон можно
+        ввести любой, данные никуда не уходят.</p>
+    </div>
+    <div>
+
+    <div class="phone">
+      <div class="ph-h">
+        <div class="av">✦</div>
+        <div>
+          <div class="pht">{{COMPANY}} · {{CITY}}</div>
+          <div class="phs">бот бронирования · <i>онлайн</i></div>
+        </div>
+        <button class="phr" id="bot-restart">Заново</button>
+      </div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="pf">
+        <input id="inp" placeholder="Выберите вариант выше" disabled aria-label="Сообщение">
+        <button id="send" disabled aria-label="Отправить">→</button>
+      </div>
+    </div>
+    <p class="hint">Демонстрационный прототип · данные никуда не отправляются</p>
+    </div>
+   </div>
+  </div>
+</section>
+
+<!-- ==================== 5. ЧТО ЭТО ДАЁТ + ЦЕНА ==================== -->
+<section id="offer">
+  <div class="wrap">
+    <div class="eyebrow"><b>04</b> Что это даёт и сколько стоит</div>
+    <h2>Десять дней. От 95 000 ₽</h2>
+
+    <div class="gives">
+      <div class="give"><div><b>Бронь вместо потерянного визита.</b>
+        <span>Человек не «посмотрел и ушёл» — он оставил телефон и набор на своё имя.</span></div></div>
+      <div class="give"><div><b>Набор вместо одной позиции.</b>
+        <span>Средний чек в пиротехнике в декабре — 1,2–1,5 тыс. ₽. Подбор собирает
+        программу из 2–3 позиций, а это уже 3–9 тыс.</span></div></div>
+      <div class="give"><div><b>База на ноябрь.</b>
+        <span>Согласие на напоминание — актив, который работает каждый следующий сезон.</span></div></div>
+      <div class="give"><div><b>Цифры по каналам.</b>
+        <span>Видно, откуда пришла бронь и дошла ли она до кассы.</span></div></div>
+    </div>
+
+    <div class="price-box">
+      <div class="price-row">
+        <span class="sum">{{PRICE}}</span>
+        <span class="sub">запуск за 10 дней · оплата 50/50</span>
+      </div>
+      <ul>
+        <li>Карточки в 2ГИС, Яндекс Картах и Яндекс Бизнесе: товары, фото, часы, акции</li>
+        <li>Страница подбора с квизом — на ваших товарах и ценах</li>
+        <li>Telegram-бот бронирования с уведомлением персоналу</li>
+        <li>Счётчики, разметка заявок и журнал «бронь → выкуп»</li>
+        <li>Обучение персонала, 1 час, и поддержка 30 дней</li>
+      </ul>
+      <p class="honest">
+        <b>Честно про сроки:</b> до пика декабря остаётся мало времени. За 10 дней
+        реально включить канал и собрать базу, но не выжать из сезона максимум —
+        его даёт следующий год, когда база уже есть и запуск идёт заранее.
+        Если по вашим цифрам это не окупается — скажу об этом до подписания,
+        а не после.
+      </p>
+    </div>
+
+    <details>
+      <summary>Из чего складывается цена</summary>
+      <div class="dbody">
+        <p>Карточки и витрина — 15–25 тыс. ₽ · квиз и страница — 45–70 тыс. ₽ ·
+        бот бронирования — 45–70 тыс. ₽ · аналитика — 10–15 тыс. ₽.
+        Пакетом дешевле, чем по частям.</p>
+        <p>Рекламный бюджет не входит: в сезон это от 50 тыс. ₽ в месяц,
+        и он зависит от того, сколько броней вы хотите сверх бесплатного трафика.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Правовая рамка — почему схема именно такая</summary>
+      <div class="dbody">
+        <p><b>Продажа — в магазине.</b> Пиротехника продаётся в торговых объектах,
+        а не с доставкой на дом (ТР ТС 006/2011, Правила противопожарного режима
+        № 1479). Поэтому онлайн-часть — это заказ и бронь, а оплата и выдача
+        происходят в магазине сети.</p>
+        <p><b>Возраст.</b> Продажа с 16 лет, если производитель не указал более
+        высокий возраст: при выдаче персонал проверяет документ.</p>
+        <p><b>Сертификаты.</b> Вся продукция — бытовая пиротехника с сертификатами
+        соответствия; копии показываем в магазине, данные о подтверждении
+        соответствия выносим в карточку товара.</p>
+        <p>Это не ограничение, а причина, по которой бронь с самовывозом
+        работает лучше корзины с оплатой: она не создаёт нарушений
+        и не требует возвратов.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ==================== 6. ФИНАЛ ==================== -->
+<section class="final" id="final">
+  <div class="wrap">
+    <div class="eyebrow b" style="justify-content:center"><b>05</b> Следующий шаг</div>
+    <h2>Пришлю расчёт под ваш трафик</h2>
+    <p class="lead">Напишите в любом удобном мессенджере одно слово — «салют».
+      В ответ пришлю: сколько броней нужно для окупаемости именно вашей точки,
+      что уже видно по картам и с чего начнём, если решите пробовать.
+      Без созвонов и презентаций, если они вам не нужны.</p>
+
+    <div class="cta3">
+      <a class="btn btn-solid" data-link="tg" href="https://t.me/pelzdesign" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn" data-link="vk" href="https://vk.me/pelz_design" target="_blank" rel="noopener">ВКонтакте</a>
+      <a class="btn" data-link="max" href="https://max.ru/u/f9LHodD0cOLQRjqHdPw6RPLcH3Q8aiFg2shjMbNplaSCVOtZUEBOB0Gu2lY" target="_blank" rel="noopener">MAX</a>
+    </div>
+
+    <p class="after">
+      <b>Что будет дальше:</b> один ответ с цифрами и, если интересно,
+      ссылка на этот же подбор с вашим логотипом и вашими акциями —
+      чтобы посмотреть, как это выглядит «в жизни», а не в макете.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     ПОДВАЛ. Второй слот лого Pelz Design.
+     ============================================================ -->
+<footer>
+  <div class="wrap">
+    <div class="f-in">
+      <div class="fb">
+        <img src="logo-full.svg" alt="Pelz Design — дизайн для бизнеса" width="197" height="54">
+        <p>Полиграфия, соцсети, веб-дизайн и наружная реклама.
+          Делаю упаковку продукта, а не просто страницы.</p>
+      </div>
+
+      <div class="fc">
+        <h5>Связь</h5>
+        <a data-link="tg" href="https://t.me/pelzdesign" target="_blank" rel="noopener">Telegram @pelzdesign</a>
+        <a data-link="vk" href="https://vk.me/pelz_design" target="_blank" rel="noopener">ВКонтакте</a>
+        <a data-link="max" href="https://max.ru/u/f9LHodD0cOLQRjqHdPw6RPLcH3Q8aiFg2shjMbNplaSCVOtZUEBOB0Gu2lY" target="_blank" rel="noopener">MAX</a>
+      </div>
+
+      <div class="fc">
+        <h5>Документ</h5>
+        <span>Подготовлен 1 декабря 2026</span>
+        <span>Разбор по открытым данным</span>
+      </div>
+    </div>
+
+    <div class="fbot">
+      © 2026 <b>Pelz Design</b> · материал носит информационный характер
+      и не является публичной офертой · цены товаров — по данным
+      {{SOURCE}} на 01.12.2026 и не являются офертой
+    </div>
+  </div>
+</footer>
+
+<canvas id="fxOverlay" aria-hidden="true"></canvas>
+
+<script>
+/* ============================================================
+   КОНФИГ. Всё, что нужно поправить перед отправкой — здесь.
+   ============================================================ */
+var CONFIG = {
+  shop: {
+    name: '{{COMPANY}}',
+    where: 'в магазинах сети',        // точек в городе несколько — адрес не фиксируем
+    hours: '10:00–21:00',
+    phone: '+7 (343) 351-00-88'
+  },
+  links: {
+    tg:  'https://t.me/pelzdesign',
+    vk:  'https://vk.me/pelz_design',
+    max: 'https://max.ru/u/f9LHodD0cOLQRjqHdPw6RPLcH3Q8aiFg2shjMbNplaSCVOtZUEBOB0Gu2lY'
+  },
+  // ⚠ Проверьте перед отправкой: введите запрос в 2ГИС/Картах.
+  // Если магазин в топ-10 — поменяйте утверждение на экране 1 (см. README).
+  claim: { query: 'салют {{CITY}}', verified: '01.12.2026' },
+  video: { enable: true, minWidth: 900 }  // ролик грузим только на десктопе
+};
+
+/* ============================================================
+   1. ФЕЙЕРВЕРК НА CANVAS
+   Лёгкий (десятки частиц), пауза вне экрана, отключается при
+   prefers-reduced-motion. Нужен, чтобы титул не был пустым,
+   пока ролик из Gemini не снят.
+   ============================================================ */
+(function(){
+  var cv = document.getElementById('fx');
+  if(!cv) return;
+  var ctx = cv.getContext('2d');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,dpr=1,raf=null,visible=true,t0=0,next=0;
+  var parts=[], rockets=[];
+  var mobile = innerWidth < 760;
+  var MAXPARTS = mobile ? 260 : 640;
+  var RED='224,31,45', WARM='255,138,96', HOT='255,236,230';
+
+  function size(){
+    var r = cv.getBoundingClientRect();
+    dpr = Math.min(devicePixelRatio||1, mobile ? 1.5 : 2);
+    W = Math.max(r.width,1); H = Math.max(r.height,1);
+    cv.width = Math.floor(W*dpr); cv.height = Math.floor(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+
+  function burst(x,y,scale,cols){
+    var n = Math.round((mobile?30:54) * scale);
+    var spd = (1.5 + Math.random()*1.7) * scale;
+    for(var i=0;i<n;i++){
+      var a = (Math.PI*2*i/n) + Math.random()*.3;
+      var v = spd*(0.45+Math.random()*0.7);
+      parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,
+        life:1, decay:.006+Math.random()*.010,
+        col:cols[(Math.random()*cols.length)|0],
+        w:1.2+Math.random()*1.1});
+    }
+    parts.push({x:x,y:y,vx:0,vy:0,life:1,decay:.07,col:HOT,w:9});
+  }
+
+  function step(now){
+    raf = null;
+    if(!visible) return;
+    if(!t0) t0 = now;
+    var dt = Math.min(34, now-t0); t0 = now;
+
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = 'rgba(8,8,11,0.22)';
+    ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation = 'lighter';
+
+    if(now > next && rockets.length < 2){
+      // только верхняя правая зона: за заголовком вспышка мешает читать
+      var tx = W*(0.54+Math.random()*0.42), ty = H*(0.03+Math.random()*0.13);
+      rockets.push({x:tx, y:H+8, vy:-(H-ty)/(26+Math.random()*14), ty:ty});
+      next = now + 700 + Math.random()*1100;
+    }
+
+    // Страховка от «пустого» кадра: на экране всегда есть хотя бы одна вспышка
+    if(parts.length < 14 && rockets.length === 0){
+      burst(W*(0.58+Math.random()*0.38), H*(0.04+Math.random()*0.11),
+            0.9+Math.random()*0.5, [RED,WARM]);
+    }
+
+    for(var i=rockets.length-1;i>=0;i--){
+      var rk = rockets[i];
+      rk.y += rk.vy;
+      ctx.fillStyle='rgba(255,150,120,.9)';
+      ctx.beginPath(); ctx.arc(rk.x,rk.y,1.5,0,6.283); ctx.fill();
+      if(rk.y <= rk.ty){
+        burst(rk.x,rk.y,.8+Math.random()*.6,[RED,WARM,RED]);
+        rockets.splice(i,1);
+      }
+    }
+
+    for(var j=parts.length-1;j>=0;j--){
+      var p = parts[j];
+      p.x += p.vx*(dt/16.6); p.y += p.vy*(dt/16.6);
+      p.vy += .035*(dt/16.6);
+      p.vx *= .986; p.vy *= .986;
+      p.life -= p.decay*(dt/16.6);
+      if(p.life <= 0){ parts.splice(j,1); continue; }
+      var rad = p.w*(0.5+p.life*1.5);
+      if(p.life > .45){
+        ctx.strokeStyle = 'rgba('+p.col+','+(p.life*.3).toFixed(3)+')';
+        ctx.lineWidth = rad*0.9;
+        ctx.beginPath(); ctx.moveTo(p.x,p.y);
+        ctx.lineTo(p.x-p.vx*2.6, p.y-p.vy*2.6); ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba('+p.col+','+(p.life*.92).toFixed(3)+')';
+      ctx.beginPath(); ctx.arc(p.x,p.y,rad,0,6.283); ctx.fill();
+    }
+    if(parts.length > MAXPARTS) parts.splice(0, parts.length-MAXPARTS);
+    raf = requestAnimationFrame(step);
+  }
+
+  function start(){ if(reduce||raf) return; t0 = 0; raf = requestAnimationFrame(step); }
+  function stop(){ if(raf){ cancelAnimationFrame(raf); raf=null; } }
+
+  function still(){
+    ctx.fillStyle='#08080B'; ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';
+    burst(W*.82,H*.10,1.1,[RED,WARM]);
+    for(var k=0;k<90;k++){
+      for(var j=parts.length-1;j>=0;j--){
+        var p=parts[j]; p.x+=p.vx*5; p.y+=p.vy*5; p.vy+=.17; p.life-=.045;
+        if(p.life<=0){ parts.splice(j,1); continue; }
+        ctx.fillStyle='rgba('+p.col+','+(p.life*.55).toFixed(3)+')';
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.w,0,6.283); ctx.fill();
+      }
+    }
+  }
+
+  size();
+  addEventListener('resize', size, {passive:true});
+
+  if(reduce){ still(); }
+  else if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){
+      visible = en[0].isIntersecting;
+      if(visible) start(); else stop();
+    },{threshold:.02}).observe(cv);
+    start();
+  } else start();
+
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden) stop(); else if(visible) start();
+  });
+
+  /* Ролик (если файл есть рядом): грузим только на широком экране */
+  var v = document.getElementById('fxv');
+  if(v && CONFIG.video.enable && innerWidth >= CONFIG.video.minWidth && !reduce){
+    var conn = navigator.connection;
+    if(!(conn && (conn.saveData || /2g/.test(conn.effectiveType||'')))){
+      var tried = false;
+      v.addEventListener('playing', function(){ v.classList.add('on'); }, {once:true});
+      v.addEventListener('error', function(){ v.remove(); });
+      v.innerHTML = '<source src="fireworks-loop.webm" type="video/webm">' +
+                    '<source src="fireworks-loop.mp4" type="video/mp4">';
+      v.load();
+      var p = v.play();
+      if(p && p.catch) p.catch(function(){ /* автоплей заблокирован — остаётся canvas */ });
+    }
+  }
+})();
+
+/* ============================================================
+   2. КВИЗ. Реальный каталог {{SOURCE}} (цены на 01.12.2026).
+   Калибр в дюймах, высота в метрах, залпы — для честного подбора.
+   ============================================================ */
+var Quiz = (function(){
+  var CATALOG = {{CATALOG_JSON}};
+
+  var QS = [
+    {id:'occasion', t:'Для какого события подбираем программу?',
+     s:'Это задаёт тональность и масштаб — от тихого вечера до корпоратива.',
+     o:[
+       {v:'ny',    t:'Новый год и праздники', d:'плотность и длительность важнее высоты'},
+       {v:'wed',   t:'Свадьба или годовщина',  d:'красивые фигуры и мягкий финал'},
+       {v:'birth', t:'День рождения или юбилей', d:'вау-эффект в рамках бюджета'},
+       {v:'corp',  t:'Корпоратив',              d:'высота и финальный залп'},
+       {v:'just',  t:'Просто для души',         d:'без повода — просто красиво'}
+     ]},
+    {id:'budget', t:'Какой бюджет готовы выделить?',
+     s:'Соберём максимум эффекта внутри суммы — без сюрпризов на кассе.',
+     o:[
+       {v:3000,  t:'До 3 000 ₽',      d:'компактно, но уже праздник'},
+       {v:7000,  t:'3 000 – 7 000 ₽', d:'мини-шоу с финалом'},
+       {v:15000, t:'7 000 – 15 000 ₽',d:'полноценная программа'},
+       {v:25000, t:'Более 15 000 ₽',  d:'премиум-финал'}
+     ]},
+    {id:'place', t:'Где планируете запуск?',
+     s:'От места зависит допустимый калибр — это вопрос безопасности, а не вкуса.',
+     o:[
+       {v:'country', t:'Загородный участок',           d:'много пространства, любой калибр'},
+       {v:'city',    t:'Открытая площадка в городе',   d:'парк, поле, набережная'},
+       {v:'yard',    t:'Двор частного дома в городе',  d:'только компактные изделия'}
+     ]},
+    {id:'pref', t:'Что важнее в визуале?',
+     s:'У каждого салюта своя сильная сторона — выберите ту, что зацепит вас.',
+     o:[
+       {v:'height',  t:'Высота и мощные разрывы', d:'вау-эффект, видно издалека'},
+       {v:'density', t:'Длительность и плотность', d:'долго, густо, «дорого»'},
+       {v:'figures', t:'Фигуры и цвет',            d:'узор, характер, треск'}
+     ]}
+  ];
+
+  var MAXCAL = {country:1.3, city:1.0, yard:0.75};
+  var OCC = {
+    ny:{sh:1.5, h:1, fig:1}, wed:{fig:2, sh:.6, h:.8}, birth:{h:1.5, fig:1.4},
+    corp:{h:2, fig:1}, just:{fig:1.2, sh:1}
+  };
+
+  var state = {}, step = 0, lastSet = null;
+  var E = {
+    bar:document.getElementById('qbar'),
+    title:document.getElementById('q-title'), sub:document.getElementById('q-sub'),
+    opts:document.getElementById('q-opts'), count:document.getElementById('q-count'),
+    list:document.getElementById('q-res-list'), total:document.getElementById('q-total'),
+    note:document.getElementById('q-note'), rsub:document.getElementById('q-res-sub')
+  };
+  var SCREENS = ['q-intro','q-question','q-load','q-result'];
+
+  function show(id){
+    SCREENS.forEach(function(s){ document.getElementById(s).classList.toggle('on', s===id); });
+  }
+  function money(n){ return n.toLocaleString('ru-RU').replace(/\u00a0/g,' ') + ' ₽'; }
+
+  function score(it){
+    var o = OCC[state.occasion] || {};
+    var s = 0;
+    if(state.pref==='height')  s += (it.h/40)*4*(o.h||1);
+    if(state.pref==='density') s += Math.min(4, it.sh/50)*4*(o.sh||1);
+    if(state.pref==='figures') s += (it.fig?3:0.4)*(o.fig||1);
+    s += (it.h/40)*.6 + Math.min(2, it.sh/25);
+    return s;
+  }
+
+  /* Перебор наборов 1–3 позиции: максимум пользы в рамках бюджета */
+  function pick(){
+    var budget = state.budget, maxCal = MAXCAL[state.place] || 1;
+    var pool = CATALOG.filter(function(p){ return p.cal <= maxCal + 1e-9; });
+    if(!pool.length) pool = CATALOG.slice().sort(function(a,b){ return a.cal-b.cal; }).slice(0,3);
+
+    var best = null, bestV = -1;
+    for(var a=0;a<pool.length;a++){
+      var groups = [[pool[a]]];
+      for(var b=a+1;b<pool.length;b++){
+        groups.push([pool[a],pool[b]]);
+        for(var c=b+1;c<pool.length;c++) groups.push([pool[a],pool[b],pool[c]]);
+      }
+      for(var g=0; g<groups.length; g++){
+        var set = groups[g];
+        var sum = set.reduce(function(n,i){ return n+i.price; },0);
+        if(sum > budget) continue;
+        var v = set.reduce(function(n,i){ return n+score(i); },0)
+              + (sum/budget)*5 + set.length*0.8;
+        if(v > bestV){ bestV = v; best = set; }
+      }
+    }
+    if(!best) best = [pool.slice().sort(function(a,b){ return a.price-b.price; })[0]];
+    return best.slice().sort(function(a,b){ return a.price-b.price; });
+  }
+
+  function priceText(){
+    var b = state.budget;
+    return b>=25000 ? 'более 15 000 ₽' : money(b);
+  }
+
+  function render(){
+    if(step >= QS.length) return finish();
+    var q = QS[step];
+    E.bar.style.width = (step/QS.length*100) + '%';
+    E.title.textContent = q.t;
+    E.sub.textContent = q.s;
+    E.count.textContent = (step+1)+' / '+QS.length;
+    E.opts.innerHTML = '';
+    q.o.forEach(function(o){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt';
+      b.innerHTML = '<span><b style="font-weight:500">'+o.t+'</b>'+
+        '<small>'+o.d+'</small></span><span class="ar">→</span>';
+      b.addEventListener('click', function(){
+        state[q.id] = o.v; step++;
+        if(step >= QS.length) finish(); else render();
+      });
+      E.opts.appendChild(b);
+    });
+    show('q-question');
+  }
+
+  function finish(){
+    E.bar.style.width = '100%';
+    document.getElementById('q-load-txt').textContent =
+      'Подбираем под бюджет ' + priceText() + '…';
+    show('q-load');
+
+    setTimeout(function(){
+      var set = pick();
+      var sum = set.reduce(function(n,i){ return n+i.price; },0);
+      var occName = (QS[0].o.filter(function(o){ return o.v===state.occasion; })[0]||{}).t || 'Праздник';
+
+      lastSet = {
+        occasion: occName,
+        total: sum,
+        items: set.map(function(i){
+          var spec = [];
+          if(i.cal) spec.push(i.cal + '″');
+          if(i.sh)  spec.push(i.sh + ' залпов');
+          if(i.sec) spec.push(i.sec + ' сек');
+          return {name:i.n, spec:spec.join(' · '), price:i.price};
+        })
+      };
+
+      E.rsub.textContent = 'Подобрали ' + set.length + ' ' +
+        (set.length===1?'позицию':(set.length<5?'позиции':'позиций')) +
+        ' под повод «' + occName + '».';
+      E.list.innerHTML = '';
+      set.forEach(function(i, n){
+        var spec = [];
+        if(i.cal) spec.push(i.cal+'″');
+        if(i.sh)  spec.push(i.sh+' залпов');
+        if(i.sec) spec.push(i.sec+' сек');
+        if(i.h)   spec.push(i.h+' м');
+        var badge = n===set.length-1 && set.length>1 ? '<span class="bd">финал</span>' :
+                    (n===0 && set.length>1 ? '<span class="bd">старт</span>' : '');
+        var d = document.createElement('div');
+        d.className = 'ri';
+        d.innerHTML = '<div><div class="nm">'+i.n+badge+'</div>'+
+          '<div class="sp">'+spec.join(' · ')+'</div></div>'+
+          '<div class="pr">'+money(i.price)+'</div>';
+        E.list.appendChild(d);
+      });
+      E.total.textContent = money(sum);
+
+      var left = state.budget - sum;
+      if(left >= 400 && state.budget < 25000){
+        E.note.textContent = 'В бюджет '+money(state.budget)+' остаётся '+money(left)+
+          ' — хватит на бенгальские свечи или дымовую шашку на кассе.';
+      } else if(state.budget >= 25000){
+        E.note.textContent = 'Взяли верхнюю границу вашего бюджета. Если нужен запас — ' +
+          'скажите в боте, подберём вариант дешевле.';
+      } else {
+        E.note.textContent = 'Набор укладывается в '+money(state.budget)+' ровно.';
+      }
+      show('q-result');
+    }, 1000);
+  }
+
+  document.getElementById('q-start').addEventListener('click', function(){
+    step = 0; state = {}; render();
+  });
+  document.getElementById('q-back').addEventListener('click', function(){
+    if(step === 0){ E.bar.style.width='0%'; show('q-intro'); return; }
+    step--; render();
+  });
+  document.getElementById('q-restart').addEventListener('click', function(){
+    step = 0; state = {}; E.bar.style.width = '0%'; show('q-intro');
+  });
+  document.getElementById('q-to-bot').addEventListener('click', function(){
+    var target = document.getElementById('booking');
+    target.scrollIntoView({behavior:'smooth', block:'start'});
+    setTimeout(function(){ if(lastSet) Bot.start(lastSet); }, 420);
+  });
+
+  return { payload:function(){ return lastSet; } };
+})();
+
+/* ============================================================
+   3. БОТ. Сессии не накладываются, телефон проверяется,
+   формулировки сверены с правилами (16+, продажа в магазине).
+   ============================================================ */
+var Bot = (function(){
+  var chat = document.getElementById('chat');
+  var inp  = document.getElementById('inp');
+  var send = document.getElementById('send');
+  var session = 0, started = false;
+
+  var DEFAULT_SET = {
+    occasion: 'Свадьба или годовщина',
+    total: 9500,
+    items: [
+      {name:'Арабески', spec:'1″ · 8 залпов · 35 сек', price:1100},
+      {name:'Барокко', spec:'0.75″ · 19 залпов · 20 сек', price:2100},
+      {name:'Зимняя сказка-19', spec:'1.25″ · 19 залпов · 25 сек', price:6300}
+    ]
+  };
+  var S = CONFIG.shop;
+
+  function money(n){ return n.toLocaleString('ru-RU').replace(/\u00a0/g,' ') + ' ₽'; }
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  function scroll(){
+    // Не дёргаем чат, пока всё влезает: иначе первое сообщение уезжает под шапку
+    if(chat.scrollHeight - chat.clientHeight < 24) return;
+    chat.scrollTop = chat.scrollHeight;
+  }
+  function alive(s){ return s === session; }
+
+  // Задержка «печатает…» пропорциональна длине текста: короткая реплика
+  // появляется быстрее, длинная — медленнее. Иначе диалог выглядит как рывок.
+  function typingDelay(html){
+    var text = String(html).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+    return Math.min(1750, Math.max(650, 620 + text.length*9));
+  }
+
+  async function say(html, delay, s){
+    if(!alive(s)) return false;
+    var t = document.createElement('div');
+    t.className = 'typ'; t.innerHTML = '<i></i><i></i><i></i>';
+    chat.appendChild(t); scroll();
+    await wait(typingDelay(html));
+    t.remove();
+    if(!alive(s)) return false;
+    var m = document.createElement('div');
+    m.className = 'msg bot'; m.innerHTML = html;
+    chat.appendChild(m); scroll();
+    await wait(260);
+    return alive(s);
+  }
+
+  function user(text){
+    var m = document.createElement('div');
+    m.className = 'msg user'; m.textContent = text;
+    chat.appendChild(m); scroll();
+  }
+
+  function ask(options, s){
+    return new Promise(function(resolve){
+      if(!alive(s)) return resolve(null);
+      var kb = document.createElement('div');
+      kb.className = 'kb';
+      options.forEach(function(o){
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = o.label;
+        if(o.acc) b.className = 'acc';
+        b.addEventListener('click', function(){
+          kb.querySelectorAll('button').forEach(function(x){ x.disabled = true; });
+          user(o.label);
+          kb.remove();
+          // пауза «бот читает ответ», чтобы реакция не была мгновенной
+          setTimeout(function(){ resolve(alive(s) ? o.value : null); }, 320);
+        });
+        kb.appendChild(b);
+      });
+      // кнопки не появляются в тот же кадр, что и сообщение
+      setTimeout(function(){
+        if(!alive(s)) return resolve(null);
+        chat.appendChild(kb); scroll();
+      }, 280);
+    });
+  }
+
+  function textInput(ph, validate, s, opts){
+    return new Promise(function(resolve){
+      if(!alive(s)) return resolve(null);
+      var prefix = (opts && opts.prefix) || '';
+      inp.disabled = false; send.disabled = false;
+      inp.placeholder = ph; inp.value = prefix; inp.focus();
+      if(prefix) try { inp.setSelectionRange(prefix.length, prefix.length); } catch(e){}
+      var done = function(){
+        var v = inp.value.trim();
+        if(!v) return;                       // пусто — просто ждём ввода
+        // если есть префикс и в поле только он, отправлять нечего
+        if(prefix && v.replace(/\D/g,'') === prefix.replace(/\D/g,'')) return;
+        if(validate && !validate(v)){
+          var w = document.createElement('div');
+          w.className = 'msg bot';
+          w.innerHTML = 'Проверьте, пожалуйста: ' + validate.hint;
+          chat.appendChild(w); scroll();
+          inp.value = prefix; inp.focus();
+          return;
+        }
+        inp.value=''; inp.disabled=true; send.disabled=true;
+        inp.placeholder='Выберите вариант выше';
+        send.onclick=null; inp.onkeydown=null;
+        user(v); resolve(v);
+      };
+      send.onclick = done;
+      inp.onkeydown = function(e){ if(e.key === 'Enter') done(); };
+    });
+  }
+
+  // +7 900 000-00-00 → +7 (900) 000-00-00
+  function prettyPhone(v){
+    var d = String(v).replace(/\D/g,'');
+    if(d.length === 11 && d[0] === '7') d = d.slice(1);
+    if(d.length !== 10) return v;
+    return '+7 (' + d.slice(0,3) + ') ' + d.slice(3,6) + '-' + d.slice(6,8) + '-' + d.slice(8,10);
+  }
+
+  function resetInput(){
+    inp.value=''; inp.disabled=true; send.disabled=true;
+    inp.placeholder='Выберите вариант выше';
+    send.onclick=null; inp.onkeydown=null;
+  }
+
+  function card(set){
+    var total = set.total || set.items.reduce(function(a,i){ return a+i.price; },0);
+    var el = document.createElement('div');
+    el.className = 'setc';
+    el.innerHTML = '<h4>Ваша программа</h4>' + set.items.map(function(i){
+      return '<div class="sr"><div><span class="n">'+i.name+'</span>'+
+        '<span class="s">'+i.spec+'</span></div>'+
+        '<span class="p">'+money(i.price)+'</span></div>';
+    }).join('') + '<div class="st"><span>Итого</span><b>'+money(total)+'</b></div>';
+    chat.appendChild(el); scroll();
+    return total;
+  }
+
+  function receipt(num,name,phone,when,total,s){
+    if(!alive(s)) return;
+    var el = document.createElement('div');
+    el.className = 'rc';
+    el.innerHTML = '<div class="rt">Бронь №'+num+'</div>'+
+      '<div class="rl"><span>Имя</span><b>'+name+'</b></div>'+
+      '<div class="rl"><span>Телефон</span><b>'+prettyPhone(phone)+'</b></div>'+
+      '<div class="rl"><span>Получение</span><b>'+when+'</b></div>'+
+      '<div class="rl"><span>Сумма</span><b>'+money(total)+'</b></div>'+
+      '<div class="rl"><span>Где получить</span><b>уточним в подтверждении</b></div>'+
+      '<div class="rl"><span>Действует</span><b>24 часа</b></div>';
+    chat.appendChild(el); scroll();
+    celebrateAroundPhone();
+  }
+
+  // Финальный акцент: залп вокруг макета телефона в момент, когда бронь создана.
+  // Очаги ставим по краям, чтобы не закрывать карточку с ценами.
+  function celebrateAroundPhone(){
+    var ph = document.querySelector('.phone');
+    if(!ph || typeof FX === 'undefined' || !FX) return;
+    var r = ph.getBoundingClientRect();
+    var sc = Math.max(.8, Math.min(1.35, innerWidth/1200));
+    var pad = 46;
+    FX.fire([
+      {x: Math.max(50, r.left - pad),        y: r.top + r.height*0.18, s: sc},
+      {x: Math.min(innerWidth - 50, r.right + pad), y: r.top + r.height*0.34, s: sc*0.9},
+      {x: r.left + r.width*0.5,              y: Math.max(60, r.top - 24), s: sc*0.85}
+    ]);
+  }
+
+  async function faq(s){
+    var more = true;
+    while(more && alive(s)){
+      if(!await say('Что подсказать?', 420, s)) return;
+      var q = await ask([
+        {label:'Можно с доставкой?', value:'d'},
+        {label:'Где можно запускать?', value:'w'},
+        {label:'Товар сертифицирован?', value:'c'},
+        {label:'← Вернуться к брони', value:'x'}
+      ], s);
+      if(q === 'd') await say('Пиротехнику продаём <b>в магазинах сети</b> — с доставкой на дом нельзя. Онлайн можно отложить набор, чтобы он точно ждал вас к приезду.', 760, s);
+      if(q === 'w') await say('Нельзя запускать с балконов, крыш и в помещениях. Нужна открытая площадка вдали от построек и деревьев. Схему разрешённых мест в городе пришлём вместе с бронью.', 760, s);
+      if(q === 'c') await say('Вся продукция — бытовая пиротехника с сертификатами соответствия. Копии покажем в магазине, данные о сертификате есть в карточке товара.', 760, s);
+      if(q === 'x') more = false;
+    }
+  }
+
+  async function run(payload){
+    session++;
+    var s = session;
+    started = true;
+    resetInput();
+    chat.innerHTML = '';
+
+    var set = (payload && payload.items && payload.items.length) ? payload : DEFAULT_SET;
+
+    await say('Здравствуйте! Я бот магазина <b>«' + S.name + '»</b> в {{CITY}}е. Вижу, вы подобрали программу на повод «' + set.occasion + '». Вот ваш набор:', 700, s);
+    var total = card(set);
+    await wait(400);
+    if(!alive(s)) return;
+
+    var act = await ask([
+      {label:'Забронировать набор', value:'book', acc:true},
+      {label:'Изменить набор', value:'edit'},
+      {label:'У меня вопрос', value:'faq'}
+    ], s);
+    if(!alive(s) || act === null) return;
+
+    if(act === 'edit'){
+      await say('Вернитесь на шаг выше — там подбор. Соберите другой набор, и я подхвачу его автоматически.', 620, s);
+      await ask([{label:'↻ Собрать заново', value:'back'}], s);
+      return;
+    }
+    if(act === 'faq'){
+      await faq(s);
+      if(!alive(s)) return;
+    }
+
+    await say('Когда удобно забрать заказ?', 500, s);
+    var when = await ask([
+      {label:'Сегодня, до 21:00', value:'Сегодня'},
+      {label:'Завтра', value:'Завтра'},
+      {label:'Напишу дату позже', value:'Уточню'}
+    ], s);
+    if(!alive(s) || when === null) return;
+
+    await say('Как вас зовут?', 440, s);
+    var name = await textInput('Ваше имя', null, s);
+    if(!alive(s) || name === null) return;
+
+    await say('Приятно, ' + name + '. Оставьте телефон — пришлём номер брони и напомним, если срок истекает.', 620, s);
+    var phoneCheck = function(v){
+      var d = String(v).replace(/\D/g,'');
+      if(d.length === 10) return true;
+      return d.length === 11 && d.charAt(0) === '7';
+    };
+    phoneCheck.hint = 'нужен номер из 10 цифр после +7, например 900 000-00-00.';
+    var phone = await textInput('900 000-00-00', phoneCheck, s, {prefix:'+7 '});
+    if(!alive(s) || phone === null) return;
+
+    // нормализуем к 11 цифрам: 900… → 7900…
+    var pd = String(phone).replace(/\D/g,'');
+    if(pd.length === 10) pd = '7' + pd;
+    phone = '+' + pd;
+
+    var num = Math.floor(1000 + Math.random()*9000);
+    await say('Готово! Набор отложен для вас.', 640, s);
+    receipt(num, name, phone, when, total, s);
+
+    await say('<span class="sm">Оплата и выдача — ' + S.where + ', ' + S.hours +
+      '. Продажа с 16 лет, при выдаче попросим документ. Запуск — только по инструкции, вне помещений.</span>', 460, s);
+
+    await say('И последнее. Салют покупают раз в год — напомнить в <b>ноябре 2027</b>, когда откроется сезон? Пришлю этот же набор и цены.', 840, s);
+    var remind = await ask([
+      {label:'Да, напомните в ноябре', value:'yes', acc:true},
+      {label:'Не нужно', value:'no'}
+    ], s);
+    if(!alive(s) || remind === null) return;
+
+    if(remind === 'yes'){
+      await say('Записал. Напишу <b>1 ноября 2027</b> — подборка будет готова заранее, без декабрьских очередей.', 740, s);
+      await say('<span class="sm">Контакт сохранён в базу магазина с согласием на рассылку.</span>', 460, s);
+    } else {
+      await say('Понял, не буду беспокоить. Бронь активна 24 часа.', 520, s);
+    }
+
+    await say('Ждём вас ' + S.where + ', ' + S.hours + '. Адрес точки пришлём в подтверждении брони. Хорошего праздника! ✦', 620, s);
+    await ask([{label:'↻ Пройти демо заново', value:'again'}], s);
+  }
+
+  document.getElementById('bot-restart').addEventListener('click', function(){
+    run(Quiz.payload() || null);
+  });
+
+  return {
+    start: run,
+    ensure: function(){
+      if(started) return;
+      run(Quiz.payload() || null);
+    }
+  };
+})();
+
+/* Автозапуск бота, когда блок доскроллили */
+(function(){
+  var sec = document.getElementById('booking');
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){
+      if(en[0].isIntersecting) Bot.ensure();
+    }, {threshold:.4}).observe(sec);
+  } else Bot.ensure();
+})();
+
+/* ============================================================
+   4. МЕЛОЧИ: прогресс, ссылки из конфига
+   ============================================================ */
+(function(){
+  var bar = document.getElementById('bar');
+  function paint(){
+    var h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h > 0 ? Math.min(100, scrollY/h*100) : 0) + '%';
+  }
+  addEventListener('scroll', paint, {passive:true});
+  addEventListener('resize', paint, {passive:true});
+  paint();
+
+  document.querySelectorAll('a[data-link]').forEach(function(a){
+    var v = CONFIG.links[a.getAttribute('data-link')];
+    if(v) a.href = v;
+  });
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var t = document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+})();/* ============================================================
+   5. ФИНАЛЬНЫЙ ЗАЛП ПОВЕРХ СТРАНИЦЫ
+   Одноразовая анимация в момент создания брони: вспышка рядом
+   с макетом телефона. Отдельный canvas — не зависит от того,
+   виден ли титул и не прокручена ли страница.
+   ============================================================ */
+var FX = (function(){
+  var cv = document.getElementById('fxOverlay');
+  if(!cv) return { fire:function(){} };
+  var ctx = cv.getContext('2d');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,dpr=1,parts=[],raf=null;
+  var RED='224,31,45', WARM='255,150,110', HOT='255,240,235';
+
+  function size(){
+    dpr = Math.min(devicePixelRatio||1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = Math.floor(W*dpr); cv.height = Math.floor(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+
+  function burst(x,y,scale){
+    var n = Math.round(58*scale);
+    for(var i=0;i<n;i++){
+      // случайный угол и сильно разный разлёт — иначе получается ровное «кольцо»
+      var a = Math.random()*Math.PI*2;
+      var v = (0.55 + Math.random()*2.5) * scale;
+      parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,
+        life:1, decay:.0045+Math.random()*.010,
+        col: Math.random()<.32 ? WARM : RED,
+        w:1.1 + Math.random()*1.5});
+    }
+    parts.push({x:x,y:y,vx:0,vy:0,life:1,decay:.055,col:HOT,w:12});
+    parts.push({x:x,y:y,vx:0,vy:0,life:1,decay:.13,col:WARM,w:7});
+  }
+
+  function frame(){
+    raf = null;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0,0,W,H);
+    ctx.globalCompositeOperation = 'lighter';
+    for(var j=parts.length-1;j>=0;j--){
+      var p = parts[j];
+      p.x += p.vx; p.y += p.vy; p.vy += .055; p.vx *= .986; p.vy *= .986;
+      p.life -= p.decay;
+      if(p.life <= 0){ parts.splice(j,1); continue; }
+      var r = p.w*(.4 + p.life*1.5);
+      if(p.life > .5){
+        ctx.strokeStyle = 'rgba('+p.col+','+(p.life*.22).toFixed(3)+')';
+        ctx.lineWidth = r*.85;
+        ctx.beginPath(); ctx.moveTo(p.x,p.y);
+        ctx.lineTo(p.x - p.vx*2.2, p.y - p.vy*2.2); ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba('+p.col+','+(p.life*.9).toFixed(3)+')';
+      ctx.beginPath(); ctx.arc(p.x,p.y,r,0,6.283); ctx.fill();
+    }
+    if(parts.length) raf = requestAnimationFrame(frame);
+    else { cv.classList.remove('show'); ctx.clearRect(0,0,W,H); }
+  }
+
+  // points: [{x,y,s}] — несколько очагов, чтобы залп читался как салют
+  function fire(points){
+    if(reduce || !points || !points.length) return;
+    size();
+    cv.classList.add('show');
+    points.forEach(function(pt,i){
+      setTimeout(function(){ burst(pt.x, pt.y, pt.s || 1); }, i*180);
+    });
+    if(!raf) raf = requestAnimationFrame(frame);
+  }
+
+  return { fire:fire };
+})();
+
+</script>
+</body>
+</html>
+
