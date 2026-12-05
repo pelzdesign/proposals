@@ -323,6 +323,7 @@ h1{text-wrap:balance}
 
 /* ---------- Экран 5: цена ---------- */
 .gives{display:grid;gap:10px;margin:24px 0}
+@media(min-width:900px){.gives{grid-template-columns:1fr 1fr;column-gap:36px;row-gap:14px}}
 .give{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;
   font-size:14px;line-height:1.55}
 .give::before{content:"→";font-family:var(--mono);color:var(--red);font-size:13px}
@@ -345,6 +346,11 @@ h1{text-wrap:balance}
 .honest b{color:var(--red-ink);font-weight:500}
 
 /* ---------- details ---------- */
+.offer-pair{display:grid;gap:16px;margin-top:26px}
+@media(min-width:900px){.offer-pair{grid-template-columns:1fr 1fr;gap:24px;align-items:start}}
+.offer-pair .price-box{margin-top:0}
+.offer-details{display:flex;flex-direction:column;gap:10px}
+.offer-details details{margin-top:0}
 details{border:1px solid var(--line);border-radius:12px;margin-top:10px;background:var(--card);
   overflow:hidden}
 details summary{padding:14px 16px;cursor:pointer;font-size:13.5px;list-style:none;
@@ -606,7 +612,8 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 26p
         <span>Видно, откуда пришла бронь и дошла ли она до кассы.</span></div></div>
     </div>
 
-    <div class="price-box">
+    <div class="offer-pair">
+      <div class="price-box">
       <div class="price-row">
         <span class="sum">от 95 000 ₽</span>
         <span class="sub">запуск за 10 дней · оплата 50/50</span>
@@ -625,10 +632,11 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 26p
         Если по вашим цифрам это не окупается — скажу об этом до подписания,
         а не после.
       </p>
-    </div>
+      </div>
 
-    <details>
-      <summary>Из чего складывается цена</summary>
+      <div class="offer-details">
+      <details>
+        <summary>Из чего складывается цена</summary>
       <div class="dbody">
         <p>Карточки и витрина — 15–25 тыс. ₽ · квиз и страница — 45–70 тыс. ₽ ·
         бот бронирования — 45–70 тыс. ₽ · аналитика — 10–15 тыс. ₽.
@@ -636,10 +644,21 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 26p
         <p>Рекламный бюджет не входит: в сезон это от 50 тыс. ₽ в месяц,
         и он зависит от того, сколько броней вы хотите сверх бесплатного трафика.</p>
       </div>
-    </details>
+      </details>
 
-    <details>
-      <summary>Правовая рамка — почему схема именно такая</summary>
+      <details>
+        <summary>Что нужно от вас</summary>
+        <div class="dbody">
+          <p><b>Два часа времени за весь проект:</b> полчаса на старте, час на обучение персонала,
+            остальное — переписка. Плюс доступы к карточкам в 2ГИС и Яндекс Бизнесе и выгрузка
+            ассортимента с ценами.</p>
+          <p><b>Фотографии точки и товаров.</b> Если их нет — снимем сами или соберём из материалов
+            сети. Отдельная фотосессия не нужна.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Правовая рамка — почему схема именно такая</summary>
       <div class="dbody">
         <p><b>Продажа — в магазине.</b> Пиротехника продаётся в торговых объектах,
         а не с доставкой на дом (ТР ТС 006/2011, Правила противопожарного режима
@@ -654,7 +673,9 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 26p
         работает лучше корзины с оплатой: она не создаёт нарушений
         и не требует возвратов.</p>
       </div>
-    </details>
+      </details>
+      </div>
+    </div>
   </div>
 </section>
 
