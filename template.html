@@ -246,9 +246,11 @@ h1{text-wrap:balance}
 .phr{margin-left:auto;background:none;border:1px solid var(--line);color:var(--muted2);
   font-size:9.5px;padding:5px 8px;border-radius:6px;cursor:pointer;font-family:var(--sans);
   transition:var(--tr)}
-.phr:hover{border-color:var(--red-line);color:var(--red-ink)}
+.phr:hover:not(:disabled){border-color:var(--red-line);color:var(--red-ink)}
+.phr:disabled{opacity:.35;cursor:default}
 .chat{flex:1;overflow-y:auto;padding:14px 12px;background:var(--bg2);
   display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.chat-empty{margin:auto;max-width:200px;text-align:center;font-size:12px;line-height:1.55;color:var(--muted2);padding:16px}
 .chat::-webkit-scrollbar{width:3px}
 .chat::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:3px}
 .msg{max-width:88%;padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.5;
@@ -565,9 +567,11 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 26p
               <div class="pht">{{BRAND}}</div>
               <div class="phs">бот бронирования · <i>онлайн</i></div>
             </div>
-            <button class="phr" id="bot-restart">Заново</button>
+            <button class="phr" id="bot-restart" disabled>Заново</button>
           </div>
-          <div class="chat" id="chat" aria-live="polite"></div>
+          <div class="chat" id="chat" aria-live="polite">
+            <div class="chat-empty">Диалог появится здесь, когда вы отложите набор в окне слева</div>
+          </div>
           <div class="pf">
             <input id="inp" placeholder="Выберите вариант выше" disabled aria-label="Сообщение">
             <button id="send" disabled aria-label="Отправить">→</button>
@@ -1275,6 +1279,7 @@ var Bot = (function(){
 
   async function run(payload){
     session++;
+    document.getElementById('bot-restart').disabled = false;
     var s = session;
     started = true;
     resetInput();
@@ -1356,27 +1361,24 @@ var Bot = (function(){
     await ask([{label:'↻ Пройти демо заново', value:'again'}], s);
   }
 
+  var lastPayload = null;
+
   document.getElementById('bot-restart').addEventListener('click', function(){
-    run(Quiz.payload() || null);
+    if(lastPayload) run(lastPayload);
   });
 
   return {
-    start: run,
-    ensure: function(){
-      if(started) return;
-      run(Quiz.payload() || null);
+    /* бот стартует только когда квиз передал ему набор */
+    start: function(payload){
+      if(!payload || !payload.items || !payload.items.length) return false;
+      lastPayload = payload;
+      run(payload);
+      return true;
+    },
+    restart: function(){
+      if(lastPayload) run(lastPayload);
     }
   };
-})();
-
-/* Автозапуск бота, когда блок доскроллили */
-(function(){
-  var sec = document.getElementById('booking');
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(en){
-      if(en[0].isIntersecting) Bot.ensure();
-    }, {threshold:.4}).observe(sec);
-  } else Bot.ensure();
 })();
 
 /* ============================================================
