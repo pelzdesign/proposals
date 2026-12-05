@@ -38,6 +38,7 @@ function tokens(c) {
     LEAD: c.lead,
     HOOK: c.hook,
     COMPANY: c.company,
+    BRAND: c.brand || c.company.replace(/^Магазин\s*/i, ''),
     PRICE: c.price,
     CITY: c.city || '',
     SOURCE: c.source || '',
@@ -81,3 +82,4 @@ for (const file of files) {
 }
 
 console.log(`собрано: ${built} из ${files.length}`);
+

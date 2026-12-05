@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    КРАСНЫЙ — ФИРМЕННЫЙ ЦВЕТ ЗАКАЗЧИКА.
@@ -28,9 +28,12 @@
   --red:#E01F2D; --red-ink:#FF5F6A; --red-deep:#8E1119;
   --red-soft:rgba(224,31,45,.12); --red-line:rgba(224,31,45,.42);
   --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
-  --r:14px; --tr:.32s cubic-bezier(.4,0,.2,1);
-  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
-  --sans:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  /* единый код со сайтом студии */
+  --pad:clamp(20px,6vw,96px);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --r:14px; --tr:.32s var(--ease);
+  --serif:'Unbounded',system-ui,sans-serif;
+  --sans:'Manrope',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
   --mono:ui-monospace,'Cascadia Mono',Consolas,Menlo,'DejaVu Sans Mono',monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -38,20 +41,20 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:64p
 body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;
   line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 section{scroll-margin-top:64px}
-h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-height:1.1;
+h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.08;
   text-wrap:balance}
-h1{font-size:clamp(30px,7.4vw,58px);margin-bottom:20px}
-h2{font-size:clamp(25px,5vw,40px);margin-bottom:14px}
-h3{font-family:var(--sans);font-size:16px;font-weight:600;margin-bottom:8px;line-height:1.35}
+h1{font-size:clamp(24px,4.4vw,42px);margin-bottom:20px}
+h2{font-size:clamp(20px,3vw,30px);margin-bottom:14px}
+h3{font-family:var(--sans);font-size:16px;font-weight:700;margin-bottom:8px;line-height:1.35}
 p{margin-bottom:14px}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
 .mono{font-family:var(--mono)}
 .red{color:var(--red-ink)}
 :focus-visible{outline:2px solid var(--red-ink);outline-offset:3px;border-radius:4px}
-section{padding:64px 0;position:relative;border-top:1px solid var(--line)}
-.eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;
-  letter-spacing:.18em;text-transform:uppercase;color:var(--muted2);margin-bottom:18px}
+section{padding:clamp(72px,10vh,120px) 0;position:relative;border-top:1px solid var(--line)}
+.eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:600;
+  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2);margin-bottom:18px}
 .eyebrow::before{content:"";width:22px;height:1px;background:var(--red);flex-shrink:0}
 .eyebrow.b{color:var(--red-ink)}
 .lead{font-size:16.5px;color:var(--muted);max-width:58ch}
@@ -59,25 +62,38 @@ section{padding:64px 0;position:relative;border-top:1px solid var(--line)}
 
 /* ---------- Шапка ---------- */
 .top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;
-  padding:13px 22px;background:rgba(8,8,11,.86);backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line)}
+  padding:16px var(--pad);background:rgba(8,8,11,.72);backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
 .brand{display:flex;align-items:center;text-decoration:none;flex-shrink:0}
-.brand img{display:block;height:36px;width:auto;max-width:100%}
+.brand img{display:block;height:34px;width:auto;max-width:100%}
 @media(max-width:520px){
-  .top{padding:11px 16px}
-  .brand img{height:30px}
+  .top{padding:12px var(--pad)}
+  .brand img{height:28px}
 }
 .tright{margin-left:auto;display:flex;align-items:center;gap:7px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  padding:9px 14px;border-radius:8px;font-family:var(--sans);font-size:12.5px;font-weight:500;
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px 26px;border-radius:999px;font-family:var(--sans);font-size:11.5px;
+  font-weight:700;letter-spacing:.06em;text-transform:uppercase;
   cursor:pointer;border:1px solid var(--line2);background:transparent;color:var(--text);
   transition:var(--tr);text-decoration:none;white-space:nowrap;line-height:1.2}
 .btn:hover{border-color:var(--red-line);color:var(--red-ink);background:var(--red-soft)}
 .btn-solid{border-color:var(--red);background:var(--red);color:#fff}
 .btn-solid:hover{background:#F02636;border-color:#F02636;color:#fff;
   box-shadow:0 6px 22px rgba(224,31,45,.35)}
-.btn-sm{padding:7px 11px;font-size:11.5px}
-.bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--red);z-index:60;
+.btn-sm{padding:10px 18px;font-size:10.5px}
+/* фактура: то же зерно, что на сайте студии */
+.grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 7s steps(10) infinite}
+@keyframes grain{
+  0%,100%{transform:translate(0,0)}
+  10%{transform:translate(-5%,-10%)}
+  30%{transform:translate(3%,-15%)}
+  50%{transform:translate(12%,9%)}
+  70%{transform:translate(9%,4%)}
+  90%{transform:translate(-1%,7%)}
+}
+@media(prefers-reduced-motion:reduce){.grain{animation:none}}.bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--red);z-index:60;
   box-shadow:0 0 10px rgba(224,31,45,.7);transition:width .1s linear}
 
 /* ---------- Экран 1: крючок ---------- */
@@ -193,7 +209,8 @@ h1{text-wrap:balance}
 .bfull{width:100%;padding:14px;font-size:14px;margin-top:14px}
 
 /* ---------- Телефон / бот ---------- */
-.phone{width:100%;max-width:380px;margin:0 auto;height:min(660px,80vh);
+.phone{--sans:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  width:100%;max-width:380px;margin:0 auto;height:min(660px,80vh);
   background:var(--card);border:1px solid var(--line2);border-radius:20px;overflow:hidden;
   display:flex;flex-direction:column;
   box-shadow:0 28px 70px rgba(0,0,0,.65),0 0 0 1px rgba(224,31,45,.07)}
@@ -361,6 +378,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 26p
      В подвале — logo-full.svg (со слоганом, 54 px — читается).
      Favicon — logo-mark.svg.
      ============================================================ -->
+<div class="grain" aria-hidden="true"></div>
 <div class="bar" id="bar"></div>
 <header class="top">
   <a class="brand" href="#hook" aria-label="Pelz Design — дизайн для бизнеса">
@@ -534,7 +552,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 26p
       <div class="ph-h">
         <div class="av">✦</div>
         <div>
-          <div class="pht">{{COMPANY}} · {{CITY}}</div>
+          <div class="pht">{{BRAND}}</div>
           <div class="phs">бот бронирования · <i>онлайн</i></div>
         </div>
         <button class="phr" id="bot-restart">Заново</button>
@@ -689,7 +707,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 26p
    ============================================================ */
 var CONFIG = {
   shop: {
-    name: '{{COMPANY}}',
+    name: '{{BRAND}}',
     where: 'в магазинах сети',        // точек в городе несколько — адрес не фиксируем
     hours: '10:00–21:00',
     phone: '+7 (343) 351-00-88'
@@ -1448,4 +1466,6 @@ var FX = (function(){
 </script>
 </body>
 </html>
+
+
 
