@@ -43,21 +43,21 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16
 section{scroll-margin-top:64px}
 h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.08;
   text-wrap:balance}
-h1{font-size:clamp(24px,4.4vw,42px);margin-bottom:20px}
-h2{font-size:clamp(20px,3vw,30px);margin-bottom:14px}
+h1{font-size:clamp(26px,3.3vw,58px);margin-bottom:22px}
+h2{font-size:clamp(21px,2.2vw,36px);margin-bottom:14px;max-width:26ch}
 h3{font-family:var(--sans);font-size:16px;font-weight:700;margin-bottom:8px;line-height:1.35}
 p{margin-bottom:14px}
 a{color:inherit}
-.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.wrap{padding:0 var(--pad)}
 .mono{font-family:var(--mono)}
 .red{color:var(--red-ink)}
 :focus-visible{outline:2px solid var(--red-ink);outline-offset:3px;border-radius:4px}
-section{padding:clamp(72px,10vh,120px) 0;position:relative;border-top:1px solid var(--line)}
+section{padding:clamp(80px,12vh,140px) 0;position:relative;border-top:1px solid var(--line)}
 .eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:600;
   font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2);margin-bottom:18px}
 .eyebrow::before{content:"";width:22px;height:1px;background:var(--red);flex-shrink:0}
 .eyebrow.b{color:var(--red-ink)}
-.lead{font-size:16.5px;color:var(--muted);max-width:58ch}
+.lead{font-size:clamp(16px,1.02vw,18.5px);color:var(--muted);max-width:58ch}
 .lead b{color:var(--text);font-weight:500}
 
 /* ---------- Шапка ---------- */
@@ -124,7 +124,7 @@ h1{text-wrap:balance}
   border-top:1px solid var(--line);font-size:11.5px;color:var(--muted2)}
 .hero-meta b{display:block;color:var(--text);font-size:12.5px;font-weight:400;margin-top:3px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.hero-cta .btn{padding:13px 20px;font-size:13.5px;flex:1 1 auto;min-width:200px}
+.hero-cta .btn{padding:15px 30px;font-size:12px;flex:0 0 auto}
 .scroll-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;
   font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;
   color:var(--muted2);display:flex;flex-direction:column;align-items:center;gap:7px}
