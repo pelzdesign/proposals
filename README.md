@@ -6,6 +6,14 @@
 Живёт на **https://kp.pelzdesign.ru/**, страницы вида
 `https://kp.pelzdesign.ru/<slug>/`.
 
+## Порядок работы
+
+Полный процесс — от сбора данных до отправки, с шаблонами сообщений и чек-листом:
+**[docs/playbook.md](docs/playbook.md)**. Коротко: заполнить clients/<slug>.json
+→ 
+ode build.js → 
+ode tools/audit.js → git push → отправить ссылку лично.
+
 ## Как добавить клиента
 
 1. Скопируйте `clients/_template.json` в `clients/<slug>.json` (slug — строчные
