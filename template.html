@@ -100,16 +100,16 @@ section{padding:clamp(80px,12vh,140px) 0;position:relative;border-top:1px solid 
 .hero{min-height:92vh;min-height:92dvh;display:flex;align-items:center;
   padding:44px 0 40px;border-top:0;overflow:hidden}
 .fx{position:absolute;inset:0;z-index:0;overflow:hidden}
-.fx canvas{width:100%;height:100%;display:block;opacity:.62}
+.fx canvas{width:100%;height:100%;display:block;opacity:.86}
 .fx::before{content:"";position:absolute;z-index:1;right:-10%;top:-16%;width:72%;height:72%;
   pointer-events:none;
-  background:radial-gradient(circle at 58% 42%,rgba(224,31,45,.26),rgba(224,31,45,.08) 40%,transparent 64%)}
+  background:radial-gradient(circle at 58% 42%,rgba(224,31,45,.28),rgba(224,31,45,.09) 42%,transparent 66%)}
 .fx video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   opacity:0;transition:opacity 1.2s;z-index:2}
 .fx video.on{opacity:.5}
 .fx::after{content:"";position:absolute;inset:0;z-index:3;
   background:
-    linear-gradient(100deg,rgba(8,8,11,.92) 0%,rgba(8,8,11,.62) 46%,rgba(8,8,11,.12) 78%,transparent 100%),
+    linear-gradient(100deg,rgba(8,8,11,.92) 0%,rgba(8,8,11,.55) 44%,rgba(8,8,11,.06) 74%,transparent 100%),
     radial-gradient(115% 80% at 62% 32%,rgba(8,8,11,0),rgba(8,8,11,.55) 58%,var(--bg) 92%)}
 .hero-in{position:relative;z-index:4;width:100%}
 .hero h1 .q{color:var(--red-ink)}
@@ -773,17 +773,22 @@ var CONFIG = {
     ctx.fillRect(0,0,W,H);
     ctx.globalCompositeOperation = 'lighter';
 
+    // на широком экране правая треть — сцена под фейерверк,
+    // на телефоне текст занимает всю ширину, поэтому вспышки уходят наверх
+    var wide = W >= 900;
+
     if(now > next && rockets.length < 2){
-      // только верхняя правая зона: за заголовком вспышка мешает читать
-      var tx = W*(0.54+Math.random()*0.42), ty = H*(0.03+Math.random()*0.13);
-      rockets.push({x:tx, y:H+8, vy:-(H-ty)/(26+Math.random()*14), ty:ty});
-      next = now + 700 + Math.random()*1100;
+      var tx = wide ? Math.min(W - 200, W*(0.70 + Math.random()*0.24)) : W*(0.45 + Math.random()*0.45);
+      var ty = wide ? H*(0.08 + Math.random()*0.46) : H*(0.03 + Math.random()*0.14);
+      var sc = wide ? 1.15 + Math.random()*0.75 : 0.8 + Math.random()*0.5;
+      rockets.push({x:tx, y:H+8, vy:-(H-ty)/(26+Math.random()*14), ty:ty, s:sc});
+      next = now + 620 + Math.random()*900;
     }
 
     // Страховка от «пустого» кадра: на экране всегда есть хотя бы одна вспышка
-    if(parts.length < 14 && rockets.length === 0){
-      burst(W*(0.58+Math.random()*0.38), H*(0.04+Math.random()*0.11),
-            0.9+Math.random()*0.5, [RED,WARM]);
+    if(parts.length < 18 && rockets.length === 0){
+      if(wide) burst(Math.min(W-200, W*(0.72+Math.random()*0.22)), H*(0.10+Math.random()*0.40), 1.2+Math.random()*0.5, [RED,WARM]);
+      else     burst(W*(0.50+Math.random()*0.42), H*(0.04+Math.random()*0.10), 0.9+Math.random()*0.5, [RED,WARM]);
     }
 
     for(var i=rockets.length-1;i>=0;i--){
@@ -792,7 +797,7 @@ var CONFIG = {
       ctx.fillStyle='rgba(255,150,120,.9)';
       ctx.beginPath(); ctx.arc(rk.x,rk.y,1.5,0,6.283); ctx.fill();
       if(rk.y <= rk.ty){
-        burst(rk.x,rk.y,.8+Math.random()*.6,[RED,WARM,RED]);
+        burst(rk.x, rk.y, rk.s || 1, [RED,WARM,RED]);
         rockets.splice(i,1);
       }
     }
