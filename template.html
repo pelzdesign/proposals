@@ -155,10 +155,13 @@ h1{text-wrap:balance}
 /* демо: подбор слева, бот справа, пояснение под обоими */
 .demo-pair{display:grid;gap:26px;align-items:start;margin-top:34px}
 .demo-pair .quiz{margin:0;max-width:none}
-.demo-text{display:flex;flex-direction:column;gap:14px}
+.demo-text{display:flex;flex-direction:column;gap:12px}
+.demo-text h2{font-size:clamp(20px,1.95vw,30px);margin-bottom:2px}
+.demo-text .eyebrow{margin-bottom:4px}
 .demo-step{position:relative;padding-left:28px;margin:0;font-size:14px;line-height:1.62;color:var(--muted)}
 .demo-step b{position:absolute;left:0;top:2px;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--red-ink)}
 .demo-src{margin:6px 0 0;font-size:12px;line-height:1.55;color:var(--muted2)}
+.demo-more{margin:2px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
 @media(min-width:760px){
   .demo-pair{grid-template-columns:minmax(0,1fr) 380px;gap:clamp(22px,2.6vw,40px)}
   .demo-text{grid-column:1/-1}
@@ -490,11 +493,10 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 26p
 <!-- ==================== 3. ДЕМО: ПОДБОР И БРОНЬ ==================== -->
 <section id="demo">
   <div class="wrap">
-    <div class="eyebrow"><b>02</b> Демо</div>
-    <h2>Подбор и бронь — один путь покупателя</h2>
-
     <div class="demo-pair">
       <div class="demo-text">
+        <div class="eyebrow"><b>02</b> Демо</div>
+        <h2>Подбор и бронь — один путь покупателя</h2>
         <p class="demo-step"><b>01</b> Покупатель отвечает на четыре вопроса — вместо каталога
           из {{CATALOG_SIZE}} позиций.</p>
         <p class="demo-step"><b>02</b> Получает набор в рамках бюджета и уходит в Telegram —
@@ -502,6 +504,9 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 26p
         <p class="demo-step"><b>03</b> Бот выдаёт номер брони и забирает согласие на напоминание
           в следующем сезоне.</p>
         <p class="demo-src">Позиции и цены в демонстрации — настоящие, с {{SOURCE}}.</p>
+        <p class="demo-more">Демонстрация рабочая: меняйте ответы —
+          набор пересобирается. Это тот же механизм, что встанет на ваш сайт, только
+          с вашим ассортиментом и вашими ценами.</p>
       </div>
 
       <div class="demo-col">
