@@ -113,11 +113,13 @@ section{padding:clamp(80px,12vh,140px) 0;position:relative;border-top:1px solid 
   background:
     linear-gradient(100deg,rgba(8,8,11,.92) 0%,rgba(8,8,11,.55) 44%,rgba(8,8,11,.06) 74%,transparent 100%),
     radial-gradient(115% 80% at 62% 32%,rgba(8,8,11,0),rgba(8,8,11,.55) 58%,var(--bg) 92%)}
-.skyline{position:absolute;left:44%;right:0;bottom:auto;top:59%;transform:translateY(-100%);height:clamp(90px,13vh,170px);z-index:4;pointer-events:none}
-.skyline{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%);mask-image:linear-gradient(to right,transparent 0,#000 14%)}
-.skyline path{fill:none;stroke:rgba(246,244,241,.13);stroke-width:1;vector-effect:non-scaling-stroke}
+.skyline{position:absolute;left:55%;width:60%;bottom:auto;top:54%;transform:translateY(-100%);height:clamp(100px,17vh,220px);z-index:4;pointer-events:none}
+.skyline{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 10%);mask-image:linear-gradient(to right,transparent 0,#000 10%)}
+.skyline path{stroke:none}
+.skyline path{fill:#08080B}
+
 @media(max-width:760px){.skyline{display:none}}
-.skyline .far{stroke:rgba(246,244,241,.055)}
+
 .hero-in{position:relative;z-index:5;width:100%}
 .hero h1 .q{color:var(--red-ink)}
 h1{text-wrap:balance}
@@ -438,7 +440,6 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 26p
     <!-- Ролик из Gemini подхватится сам, если файл лежит рядом (см. gemini-prompt-fireworks.md) -->
     <video id="fxv" muted loop playsinline preload="none" poster=""></video>
   <svg class="skyline" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path class="far" d="M0,200 L0,200 L0,168 L73,168 L73,200 L73,200 L73,53 L144,53 L144,200 L144,200 L144,151 L196,151 L196,200 L196,200 L196,46 L294,46 L294,200 L294,200 L294,130 L357,130 L357,200 L357,200 L357,167 L424,167 L424,200 L424,200 L424,149 L477,149 L477,200 L477,200 L477,54 L564,54 L564,200 L564,200 L564,65 L638,65 L638,200 L638,200 L638,98 L746,98 L746,200 L746,200 L746,101 L805,101 L805,200 L805,200 L805,57 L904,57 L904,200 L904,200 L904,94 L998,94 L998,200 L998,200 L998,107 L1065,107 L1065,200 L1065,200 L1065,49 L1145,49 L1145,200 L1145,200 L1145,127 L1202,127 L1202,200 L1202,200 L1202,139 L1292,139 L1292,200 L1292,200 L1292,142 L1365,142 L1365,200 L1365,200 L1365,57 L1414,57 L1414,200 L1414,200 L1414,147 L1440,147 L1440,200 L1440,200"/>
     <path class="near" d="M0,200 L0,200 L0,131 L77,131 L77,200 L77,200 L77,74 L109,74 L109,200 L109,200 L109,54 L155,54 L155,200 L155,200 L155,42 L233,42 L233,200 L233,200 L233,45 L293,45 L293,200 L293,200 L293,160 L358,160 L358,200 L358,200 L358,100 L418,100 L418,200 L418,200 L418,156 L463,156 L463,200 L463,200 L463,44 L495,44 L495,200 L495,200 L495,102 L549,102 L549,200 L549,200 L549,45 L615,45 L615,200 L615,200 L615,153 L693,153 L693,200 L693,200 L693,151 L752,151 L752,200 L752,200 L752,87 L828,87 L828,200 L828,200 L828,116 L888,116 L888,200 L888,200 L888,162 L966,162 L966,200 L966,200 L966,79 L1047,79 L1047,200 L1047,200 L1047,172 L1118,172 L1118,200 L1118,200 L1118,155 L1150,155 L1150,200 L1150,200 L1150,118 L1196,118 L1196,200 L1196,200 L1196,71 L1267,71 L1267,200 L1267,200 L1267,100 L1335,100 L1335,200 L1335,200 L1335,130 L1375,130 L1375,200 L1375,200 L1375,52 L1415,52 L1415,200 L1415,200 L1415,167 L1440,167 L1440,200 L1440,200"/>
   </svg>
   </div>
