@@ -42,6 +42,7 @@ function tokens(c) {
     PRICE: c.price,
     CITY: c.city || '',
     SOURCE: c.source || '',
+    CATALOG_SIZE: c.catalogSize || String((c.catalog || []).length),
     CATALOG_JSON: JSON.stringify(c.catalog || [])
   };
 }

@@ -152,12 +152,17 @@ h1{text-wrap:balance}
 .diag b{color:var(--red-ink);font-weight:500}
 
 /* ---------- Квиз ---------- */
-.demo-grid{display:grid;gap:26px;align-items:start}
-.demo-grid .quiz{margin:0}
+/* демо: подбор слева, бот справа, пояснение под обоими */
+.demo-pair{display:grid;gap:26px;align-items:start;margin-top:30px}
+.demo-pair .quiz{margin:0;max-width:none}
 @media(min-width:980px){
-  .demo-grid{grid-template-columns:minmax(0,1fr) 620px;gap:48px}
-  .demo-grid .lead{max-width:42ch}
+  .demo-pair{grid-template-columns:minmax(0,1fr) 420px;gap:clamp(24px,3.5vw,56px)}
 }
+.demo-col{display:flex;flex-direction:column;gap:18px}
+.phone-col{display:flex;flex-direction:column;align-items:center;gap:12px}
+.note-c{text-align:center;max-width:38ch}
+.note-sm{font-size:12.5px;line-height:1.6;color:var(--muted2);margin:0;max-width:62ch}
+.note-sm b{color:var(--text);font-weight:600}
 .quiz{max-width:620px;margin:26px auto 0;background:var(--card);border:1px solid var(--line);
   border-radius:18px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 @media(max-width:520px){.quiz{padding:20px 16px;border-radius:14px}}
@@ -210,7 +215,7 @@ h1{text-wrap:balance}
 
 /* ---------- Телефон / бот ---------- */
 .phone{--sans:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
-  width:100%;max-width:380px;margin:0 auto;height:min(660px,80vh);
+  width:100%;max-width:380px;margin:0 auto;height:min(600px,74vh);
   background:var(--card);border:1px solid var(--line2);border-radius:20px;overflow:hidden;
   display:flex;flex-direction:column;
   box-shadow:0 28px 70px rgba(0,0,0,.65),0 0 0 1px rgba(224,31,45,.07)}
@@ -471,108 +476,90 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 26p
   </div>
 </section>
 
-<!-- ==================== 3. ДЕМО: ПОДБОР ==================== -->
+<!-- ==================== 3. ДЕМО: ПОДБОР И БРОНЬ ==================== -->
 <section id="demo">
   <div class="wrap">
-    <div class="demo-grid">
-      <div>
-        <div class="eyebrow"><b>02</b> Демо · шаг 1</div>
-        <h2>Это ваш каталог. Соберите набор сами</h2>
-        <p class="lead">Позиции и цены — настоящие, с ekb.bolshoy.ru.
-          Пройдите подбор так, как его пройдёт покупатель: ответы действительно
-          меняют результат.</p>
-        <p class="lead" style="font-size:13px;color:var(--muted2);margin-top:-4px">
-          Если набор не уложился в бюджет — подбор этого не допустит:
-          сумма всегда остаётся внутри выбранной вилки.</p>
-      </div>
+    <div class="eyebrow"><b>02</b> Демо</div>
+    <h2>Подбор и бронь — один путь покупателя</h2>
 
-      <div class="quiz" id="quiz">
-      <div class="qbar"><i id="qbar"></i></div>
+    <div class="demo-pair">
+      <div class="demo-col">
+        <div class="quiz" id="quiz">
+          <div class="qbar"><i id="qbar"></i></div>
 
-      <div class="qs on" id="q-intro">
-        <h3>Подберите салют за 30 секунд</h3>
-        <p class="qsub">Четыре вопроса. Учитываем повод, бюджет и место запуска —
-          от места зависит допустимый калибр, это вопрос безопасности.</p>
-        <button class="opt" id="q-start" style="justify-content:center;border-color:var(--red-line);color:var(--red-ink)">
-          Начать подбор →
-        </button>
-        <div class="qnext"><span class="qcount">4 вопроса · ~30 секунд</span></div>
-      </div>
+          <div class="qs on" id="q-intro">
+            <h3>Подберите салют за 30 секунд</h3>
+            <p class="qsub">Четыре вопроса. Учитываем повод, бюджет и место запуска —
+              от места зависит допустимый калибр, это вопрос безопасности.</p>
+            <button class="opt" id="q-start" style="justify-content:center;border-color:var(--red-line);color:var(--red-ink)">
+              Начать подбор →
+            </button>
+            <div class="qnext"><span class="qcount">4 вопроса · ~30 секунд</span></div>
+          </div>
 
-      <div class="qs" id="q-question">
-        <h3 id="q-title"></h3>
-        <p class="qsub" id="q-sub"></p>
-        <div class="opts" id="q-opts"></div>
-        <div class="qnext">
-          <button class="qback" id="q-back">← Назад</button>
-          <span class="qcount" id="q-count"></span>
+          <div class="qs" id="q-question">
+            <h3 id="q-title"></h3>
+            <p class="qsub" id="q-sub"></p>
+            <div class="opts" id="q-opts"></div>
+            <div class="qnext">
+              <button class="qback" id="q-back">← Назад</button>
+              <span class="qcount" id="q-count"></span>
+            </div>
+          </div>
+
+          <div class="qs" id="q-load">
+            <div class="qload">
+              <div class="spinner"></div>
+              <p id="q-load-txt">Подбираем позиции под ваш бюджет…</p>
+            </div>
+          </div>
+
+          <div class="qs" id="q-result">
+            <h3>Ваш набор готов</h3>
+            <p class="qsub" id="q-res-sub"></p>
+            <div id="q-res-list"></div>
+            <div class="rtot"><span>Итого за набор</span><b id="q-total">0 ₽</b></div>
+            <p class="rnote" id="q-note"></p>
+            <button class="btn btn-solid bfull" id="q-to-bot">Отложить в Telegram →</button>
+            <button class="qback" id="q-restart" style="margin-top:10px;width:100%;text-align:center">
+              ↻ Пройти заново
+            </button>
+          </div>
         </div>
+
+        <p class="note-sm"><b>Четыре вопроса</b> вместо каталога из 250+ позиций: повод,
+          бюджет, площадка и то, что важнее в визуале. Сумма не выходит за выбранную вилку —
+          подбор просто не предложит набор дороже.</p>
       </div>
 
-      <div class="qs" id="q-load">
-        <div class="qload">
-          <div class="spinner"></div>
-          <p id="q-load-txt">Подбираем позиции под ваш бюджет…</p>
+      <div class="phone-col" id="booking">
+        <div class="phone">
+          <div class="ph-h">
+            <div class="av">✦</div>
+            <div>
+              <div class="pht">Большой Праздник</div>
+              <div class="phs">бот бронирования · <i>онлайн</i></div>
+            </div>
+            <button class="phr" id="bot-restart">Заново</button>
+          </div>
+          <div class="chat" id="chat" aria-live="polite"></div>
+          <div class="pf">
+            <input id="inp" placeholder="Выберите вариант выше" disabled aria-label="Сообщение">
+            <button id="send" disabled aria-label="Отправить">→</button>
+          </div>
         </div>
-      </div>
-
-      <div class="qs" id="q-result">
-        <h3>Ваш набор готов</h3>
-        <p class="qsub" id="q-res-sub"></p>
-        <div id="q-res-list"></div>
-        <div class="rtot"><span>Итого за набор</span><b id="q-total">0 ₽</b></div>
-        <p class="rnote" id="q-note"></p>
-        <button class="btn btn-solid bfull" id="q-to-bot">Отложить в Telegram →</button>
-        <button class="qback" id="q-restart" style="margin-top:10px;width:100%;text-align:center">
-          ↻ Пройти заново
-        </button>
-      </div>
+        <p class="hint">Демонстрационный прототип · данные никуда не отправляются</p>
+        <p class="note-sm note-c"><b>Тот же набор</b> приходит в Telegram: бот уточняет детали,
+          выдаёт номер брони и забирает согласие на напоминание в следующем сезоне.
+          Нажмите «Забронировать» — телефон можно ввести любой.</p>
       </div>
     </div>
   </div>
 </section>
-
-<!-- ==================== 4. ДЕМО: БРОНЬ ==================== -->
-<section id="booking">
-  <div class="wrap">
-   <div class="demo-grid">
-    <div>
-      <div class="eyebrow"><b>03</b> Демо · шаг 2</div>
-      <h2>И вот что происходит с набором</h2>
-      <p class="lead">Тот же набор приходит в Telegram. Бот уточняет детали, выдаёт
-        номер брони и — главное — забирает согласие на напоминание
-        в следующем сезоне.</p>
-      <p class="lead" style="font-size:13px;color:var(--muted2)">
-        Нажмите «Забронировать» — увидите путь до номера брони. Телефон можно
-        ввести любой, данные никуда не уходят.</p>
-    </div>
-    <div>
-
-    <div class="phone">
-      <div class="ph-h">
-        <div class="av">✦</div>
-        <div>
-          <div class="pht">Большой Праздник</div>
-          <div class="phs">бот бронирования · <i>онлайн</i></div>
-        </div>
-        <button class="phr" id="bot-restart">Заново</button>
-      </div>
-      <div class="chat" id="chat" aria-live="polite"></div>
-      <div class="pf">
-        <input id="inp" placeholder="Выберите вариант выше" disabled aria-label="Сообщение">
-        <button id="send" disabled aria-label="Отправить">→</button>
-      </div>
-    </div>
-    <p class="hint">Демонстрационный прототип · данные никуда не отправляются</p>
-    </div>
-   </div>
-  </div>
-</section>
-
 <!-- ==================== 5. ЧТО ЭТО ДАЁТ + ЦЕНА ==================== -->
 <section id="offer">
   <div class="wrap">
-    <div class="eyebrow"><b>04</b> Что это даёт и сколько стоит</div>
+    <div class="eyebrow"><b>03</b> Что это даёт и сколько стоит</div>
     <h2>Десять дней. От 95 000 ₽</h2>
 
     <div class="gives">
@@ -642,7 +629,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 26p
 <!-- ==================== 6. ФИНАЛ ==================== -->
 <section class="final" id="final">
   <div class="wrap">
-    <div class="eyebrow b" style="justify-content:center"><b>05</b> Следующий шаг</div>
+    <div class="eyebrow b" style="justify-content:center"><b>04</b> Следующий шаг</div>
     <h2>Пришлю расчёт под ваш трафик</h2>
     <p class="lead">Напишите в любом удобном мессенджере одно слово — «салют».
       В ответ пришлю: сколько броней нужно для окупаемости именно вашей точки,

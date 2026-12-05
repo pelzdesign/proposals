@@ -19,6 +19,7 @@
   "brand": "Большой Праздник",
   "price": "от 95 000 ₽",
   "source": "ekb.bolshoy.ru",
+  "catalogSize": "250+",
 
   "catalog": [
     { "n": "Арабески", "cal": 1.0, "sh": 8, "sec": 35, "h": 40, "price": 1100, "fig": 1 },
