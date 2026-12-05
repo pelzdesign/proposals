@@ -1,5 +1,6 @@
 # Временные файлы сборки и локальные профили браузера
 _*
+_internal/
 node_modules/
 Thumbs.db
 .DS_Store
