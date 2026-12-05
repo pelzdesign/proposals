@@ -153,10 +153,19 @@ h1{text-wrap:balance}
 
 /* ---------- Квиз ---------- */
 /* демо: подбор слева, бот справа, пояснение под обоими */
-.demo-pair{display:grid;gap:26px;align-items:start;margin-top:30px}
+.demo-pair{display:grid;gap:26px;align-items:start;margin-top:34px}
 .demo-pair .quiz{margin:0;max-width:none}
-@media(min-width:980px){
-  .demo-pair{grid-template-columns:minmax(0,1fr) 420px;gap:clamp(24px,3.5vw,56px)}
+.demo-text{display:flex;flex-direction:column;gap:14px}
+.demo-step{position:relative;padding-left:28px;margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
+.demo-step b{position:absolute;left:0;top:2px;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--red-ink)}
+.demo-src{margin:6px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted2)}
+@media(min-width:760px){
+  .demo-pair{grid-template-columns:minmax(0,1fr) 380px;gap:clamp(22px,2.6vw,40px)}
+  .demo-text{grid-column:1/-1}
+}
+@media(min-width:1180px){
+  .demo-pair{grid-template-columns:minmax(200px,300px) minmax(0,1fr) 380px}
+  .demo-text{grid-column:auto}
 }
 .demo-col{display:flex;flex-direction:column;gap:18px}
 .phone-col{display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -483,6 +492,16 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 26p
     <h2>Подбор и бронь — один путь покупателя</h2>
 
     <div class="demo-pair">
+      <div class="demo-text">
+        <p class="demo-step"><b>01</b> Покупатель отвечает на четыре вопроса — вместо каталога
+          из 250+ позиций.</p>
+        <p class="demo-step"><b>02</b> Получает набор в рамках бюджета и уходит в Telegram —
+          без звонка и без «уточните наличие».</p>
+        <p class="demo-step"><b>03</b> Бот выдаёт номер брони и забирает согласие на напоминание
+          в следующем сезоне.</p>
+        <p class="demo-src">Позиции и цены в демонстрации — настоящие, с ekb.bolshoy.ru.</p>
+      </div>
+
       <div class="demo-col">
         <div class="quiz" id="quiz">
           <div class="qbar"><i id="qbar"></i></div>
@@ -527,9 +546,6 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 26p
           </div>
         </div>
 
-        <p class="note-sm"><b>Четыре вопроса</b> вместо каталога из 250+ позиций: повод,
-          бюджет, площадка и то, что важнее в визуале. Сумма не выходит за выбранную вилку —
-          подбор просто не предложит набор дороже.</p>
       </div>
 
       <div class="phone-col" id="booking">
@@ -549,9 +565,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 26p
           </div>
         </div>
         <p class="hint">Демонстрационный прототип · данные никуда не отправляются</p>
-        <p class="note-sm note-c"><b>Тот же набор</b> приходит в Telegram: бот уточняет детали,
-          выдаёт номер брони и забирает согласие на напоминание в следующем сезоне.
-          Нажмите «Забронировать» — телефон можно ввести любой.</p>
+        <p class="note-sm note-c">Нажмите «Забронировать» — телефон можно ввести любой.</p>
       </div>
     </div>
   </div>
