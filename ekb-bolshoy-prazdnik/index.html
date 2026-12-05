@@ -101,7 +101,7 @@ section{padding:clamp(80px,12vh,140px) 0;position:relative;border-top:1px solid 
 
 /* ---------- Экран 1: крючок ---------- */
 .hero{min-height:100vh;min-height:100dvh;display:flex;align-items:center;
-  padding:calc(44px + 64px) 0 56px;border-top:0;overflow:hidden}
+  padding:calc(44px + 64px + 72px) 0 56px;border-top:0;overflow:hidden}
 .fx{position:absolute;inset:0;z-index:0;overflow:hidden}
 .fx canvas{width:100%;height:100%;display:block;opacity:.86;position:relative;z-index:5}
 .fx::before{content:"";position:absolute;z-index:1;right:-18%;top:-30%;width:86%;height:86%;
@@ -135,11 +135,11 @@ h1{text-wrap:balance}
 .hero-meta b{display:block;color:var(--text);font-size:12.5px;font-weight:400;margin-top:3px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .hero-cta .btn{padding:15px 30px;font-size:12px;flex:0 0 auto}
-.scroll-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:6;
-  font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--muted2);display:flex;flex-direction:column;align-items:center;gap:7px}
-.scroll-hint i{width:1px;height:22px;background:linear-gradient(var(--red),transparent);
-  animation:pulse 2.2s ease-in-out infinite}
+.scroll-hint{position:absolute;left:calc(var(--pad) * 0.34);top:50%;transform:translateY(-50%);z-index:6;
+  writing-mode:vertical-rl;font-family:var(--sans);font-size:10px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--muted2);display:flex;align-items:center;gap:14px}
+.scroll-hint i{width:1px;height:56px;background:linear-gradient(var(--red),transparent);
+  animation:pulse 2s ease-in-out infinite}
 /* на телефоне и низких экранах контент героя выше секции, и подсказка
    оказывается поверх текста — убираем её совсем */
 @media(max-width:900px),(max-height:640px){.scroll-hint{display:none}}
